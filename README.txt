@@ -1,10 +1,11 @@
-Al-Hafiz-Dairy PWA Complete Bundle
-===================================
-Container ID : GTM-5HP44QJ4
-Live App URL : https://hafiznisardrigh0o-ux.github.io/Al-Hafiz-Dairy/
+Al-Hafiz-Dairy PWA Complete Bundle (v2)
+=======================================
+GA4 Measurement ID : G-3CDRK6VMYK (Property: Al Hafiz Dairy)
+GTM Container ID   : GTM-5HP44QJ4 (Note: GTM container shown in latest screenshot: GTM-WLBT58LC)
+Live App URL       : https://hafiznisardrigh0o-ux.github.io/Al-Hafiz-Dairy/
 
 Included Files:
-- index.html         (30-page Sindhi dairy ledger with GTM-5HP44QJ4, PIN lock, backup/restore, offline SW registration)
+- index.html         (30-page Sindhi dairy ledger with G-3CDRK6VMYK & GTM-5HP44QJ4, PIN lock, backup/restore, offline SW)
 - manifest.json      (PWA manifest)
 - sw.js              (Service Worker for offline caching)
 - favicon.ico        (Browser icon)
@@ -16,4 +17,4 @@ Included Files:
 Upload Instructions for GitHub:
 1. Extract this ZIP archive into a folder.
 2. Upload all files to the root of your `Al-Hafiz-Dairy` repository (`main` branch).
-3. Ensure your GA4 tag (with your new `Al Hafiz Dairy` G-... Measurement ID) is Published in GTM-5HP44QJ4.
+3. In Tag Manager, ensure your GA4 tag uses Measurement ID G-3CDRK6VMYK and is Published.

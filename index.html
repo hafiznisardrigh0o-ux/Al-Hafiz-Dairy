@@ -15,6 +15,15 @@
   })(window,document,'script','dataLayer','GTM-5HP44QJ4');</script>
   <!-- End Google Tag Manager -->
 
+  <!-- Google tag (gtag.js) - Al Hafiz Dairy (G-3CDRK6VMYK) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3CDRK6VMYK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3CDRK6VMYK');
+  </script>
+
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -471,7 +480,7 @@
 
     function updateOnlineStatus() {
       const el = document.getElementById("netStatus");
-      el.textContent = navigator.onLine ? "Online • GTM Active" : "Offline Mode";
+      el.textContent = navigator.onLine ? "Online • GA4 Active" : "Offline Mode";
     }
 
     document.getElementById("pageSelect").addEventListener("change", (e) => {
