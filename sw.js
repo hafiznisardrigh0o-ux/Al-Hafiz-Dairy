@@ -1,4 +1,4 @@
-const CACHE_NAME = "al-hafiz-dairy-v3";
+const CACHE_NAME = "kheer-khato-v35";
 const ASSETS = [
   "./",
   "./index.html",

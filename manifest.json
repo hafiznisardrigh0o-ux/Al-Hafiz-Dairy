@@ -1,13 +1,13 @@
 {
-  "name": "Al-Hafiz-Dairy Ledger",
-  "short_name": "Al-Hafiz-Dairy",
-  "description": "30-page Sindhi Dairy Ledger PWA with Firebase config, PIN verification, backup/restore, and offline support.",
+  "name": "کير کاتو — سنڌي ڊيري کاتو",
+  "short_name": "کير کاتو",
+  "description": "30-page Sindhi Dairy Ledger PWA (کير کاتو) with 3D page flip, PIN verification, audit log, backup/restore, and offline support.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#1b5e20",
-  "theme_color": "#1b5e20",
+  "background_color": "#1b4332",
+  "theme_color": "#1b4332",
   "lang": "sd",
   "dir": "rtl",
   "icons": [
