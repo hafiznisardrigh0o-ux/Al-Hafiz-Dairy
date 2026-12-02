@@ -1,29 +1,27 @@
 {
-  "name": "کير کاتو — سنڌي ڊيري کاتو",
-  "short_name": "کير کاتو",
-  "start_url": "./index.html",
+  "name": "Al-Hafiz-Dairy Ledger",
+  "short_name": "Al-Hafiz-Dairy",
+  "description": "30-page Sindhi Dairy Ledger PWA with PIN verification, backup/restore, and offline support.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f3eb",
-  "theme_color": "#1b4332",
-  "dir": "rtl",
+  "orientation": "portrait-primary",
+  "background_color": "#1b5e20",
+  "theme_color": "#1b5e20",
   "lang": "sd",
+  "dir": "rtl",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "./favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
     }
   ]
 }
