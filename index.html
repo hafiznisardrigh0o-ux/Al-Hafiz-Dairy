@@ -2,561 +2,2245 @@
 <html lang="sd" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1b5e20" />
-  <meta name="description" content="Al-Hafiz-Dairy - 30-page Sindhi Dairy Ledger PWA with Firebase Remote Config, PIN verification, backup/restore, and offline support." />
-  <title>الحافظ ڊيري | Al-Hafiz-Dairy Ledger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کير کاتو — سنڌي ڊيري کاتو</title>
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-5HP44QJ4');</script>
+  })(window,document,'script','dataLayer','GTM-P72T32BF');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- Google tag (gtag.js) - Al Hafiz Dairy (G-3CDRK6VMYK) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3CDRK6VMYK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3CDRK6VMYK');
-  </script>
-
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --primary: #1b5e20;
-      --primary-dark: #0d3b12;
-      --primary-light: #e8f5e9;
-      --accent: #2e7d32;
-      --bg: #f4f6f5;
-      --card: #ffffff;
-      --text: #1c241e;
-      --muted: #5c6b60;
-      --border: #dce3de;
-      --danger: #b71c1c;
+      --bg-paper: #f7f3eb;
+      --bg-card: #fffdf9;
+      --bg-header: #efe8da;
+      --ink-primary: #1f1b16;
+      --ink-muted: #6e6253;
+      --border-ruled: #e3d8c5;
+      --border-strong: #cfc0a7;
+      --accent-green: #16a34a;
+      --accent-green-dark: #15803d;
+      --accent-red: #dc2626;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 84px;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
     }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+
+    .num-font {
+      font-family: 'Inter', 'Noto Naskh Arabic', sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
     }
-    .header-top {
+
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+
+    .marquee-shell {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, #1b4332 0%, #2d6a4f 50%, #1b4332 100%);
+      color: #fdf8ee;
+      border-bottom: 1px solid #143326;
+      user-select: none;
+      direction: ltr;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: continuousMarquee 26s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand-title { font-size: 1.15rem; font-weight: 700; }
-    .brand-sub { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
-    .status-pill {
-      background: rgba(255,255,255,0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+      flex-shrink: 0;
+      padding: 4px 0;
       white-space: nowrap;
     }
-    .notice-banner {
-      background: #fff8e1;
-      border: 1px solid #ffe082;
-      color: #5d4037;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
-      display: none;
-    }
-    .container { max-width: 900px; margin: 14px auto; padding: 0 12px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .page-badge {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 8px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 7px 6px;
-      text-align: center;
-    }
-    th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .summary-box {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      background: var(--primary-light);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-top: 10px;
-      font-weight: 700;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
     }
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
-      z-index: 20;
+
+    @keyframes continuousMarquee {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
     }
-    .lock-overlay {
-      position: fixed;
+
+    .vertical-app-shell {
+      width: 100%;
+      max-width: 376px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Small Pocket Bookri (چھوٹی بکڑی) Stage with 3D Perspective & Spine Crease */
+    .notebook-stage {
+      position: relative;
+      perspective: 1500px;
+      transform-style: preserve-3d;
+      background: #e6dac2;
+      box-shadow:
+        0 5px 14px rgba(42, 32, 20, 0.12),
+        inset 0 0 0 1px #cbb896;
+    }
+
+    /* Stacked paper pages + right binding spine crease like a real small pocket bookri */
+    .notebook-stage::before {
+      content: '';
+      position: absolute;
       inset: 0;
-      background: rgba(13, 59, 18, 0.96);
-      color: #fff;
+      pointer-events: none;
+      z-index: 15;
+      border-radius: 12px;
+      box-shadow:
+        inset -4px 0 7px rgba(84, 65, 42, 0.18),
+        inset 8px 0 10px -4px rgba(58, 44, 28, 0.16),
+        inset 10px 0 2px -4px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Subtle vertical bookri stitching/binding line on the right edge */
+    .notebook-stage::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      right: 6px;
+      width: 1px;
+      pointer-events: none;
+      z-index: 16;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(120, 96, 66, 0.35) 0px,
+        rgba(120, 96, 66, 0.35) 5px,
+        transparent 5px,
+        transparent 11px
+      );
+    }
+
+    .notebook-sheet {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: #fffdf9;
+      transform-origin: right center;
+      will-change: transform, box-shadow;
+      backface-visibility: hidden;
+    }
+
+    /* Realistic Turning Leaf Overlay (simulates physical paper curl + crease shadow) */
+    .page-flip-leaf {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      border-radius: 11px;
+      background: linear-gradient(
+        90deg,
+        #f2ead9 0%,
+        #fffdf9 16%,
+        #fcf8ef 72%,
+        #e5d8be 94%,
+        #cbb896 100%
+      );
+      box-shadow:
+        -12px 6px 24px rgba(31, 27, 22, 0.28),
+        inset 1px 0 0 rgba(255, 255, 255, 0.85);
+      transform-origin: right center;
+      opacity: 0;
       display: none;
+    }
+
+    .page-flip-leaf::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 11px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0) 35%,
+        rgba(45, 34, 20, 0.16) 100%
+      );
+    }
+
+    /* Forward flip: turning current page over to the right spine to reveal next page */
+    @keyframes realPageFlipNext {
+      0% {
+        opacity: 1;
+        transform: rotateY(0deg) skewY(0deg) scaleX(1);
+        box-shadow: -2px 2px 8px rgba(31, 27, 22, 0.12);
+      }
+      35% {
+        opacity: 1;
+        transform: rotateY(58deg) skewY(-2.2deg) scaleX(0.96);
+        box-shadow: -18px 10px 28px rgba(31, 27, 22, 0.34);
+      }
+      70% {
+        opacity: 0.96;
+        transform: rotateY(125deg) skewY(-1.4deg) scaleX(0.94);
+        box-shadow: -10px 8px 20px rgba(31, 27, 22, 0.24);
+      }
+      100% {
+        opacity: 0;
+        transform: rotateY(175deg) skewY(0deg) scaleX(0.92);
+        box-shadow: 0 0 0 rgba(31, 27, 22, 0);
+      }
+    }
+
+    /* Backward flip: turning previous page back from the right spine */
+    @keyframes realPageFlipPrev {
+      0% {
+        opacity: 0.2;
+        transform: rotateY(172deg) skewY(0deg) scaleX(0.92);
+        box-shadow: 0 0 0 rgba(31, 27, 22, 0);
+      }
+      35% {
+        opacity: 0.98;
+        transform: rotateY(115deg) skewY(1.8deg) scaleX(0.95);
+        box-shadow: -14px 9px 24px rgba(31, 27, 22, 0.28);
+      }
+      72% {
+        opacity: 1;
+        transform: rotateY(45deg) skewY(2deg) scaleX(0.98);
+        box-shadow: -16px 10px 26px rgba(31, 27, 22, 0.32);
+      }
+      100% {
+        opacity: 0;
+        transform: rotateY(0deg) skewY(0deg) scaleX(1);
+        box-shadow: -2px 2px 6px rgba(31, 27, 22, 0.08);
+      }
+    }
+
+    .page-flip-leaf.anim-next {
+      display: block;
+      animation: realPageFlipNext 1.05s cubic-bezier(0.22, 0.78, 0.28, 1) forwards;
+    }
+
+    .page-flip-leaf.anim-prev {
+      display: block;
+      animation: realPageFlipPrev 1.05s cubic-bezier(0.22, 0.78, 0.28, 1) forwards;
+    }
+
+    @keyframes sheetRevealNext {
+      0% {
+        filter: brightness(0.93);
+      }
+      100% {
+        filter: brightness(1);
+      }
+    }
+
+    .notebook-sheet.reveal-flash {
+      animation: sheetRevealNext 0.95s ease-out;
+    }
+
+    .ledger-grid {
+      display: grid;
+      width: 100%;
+      direction: rtl;
+      grid-template-columns:
+        minmax(0, 1.14fr)
+        minmax(0, 0.95fr)
+        minmax(0, 0.95fr)
+        minmax(0, 1.20fr)
+        minmax(0, 0.78fr);
+      align-items: stretch;
+    }
+
+    .ledger-cell {
+      display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 50;
-      padding: 16px;
-    }
-    .lock-card {
-      background: #fff;
-      color: var(--text);
-      width: 100%;
-      max-width: 360px;
-      border-radius: 14px;
-      padding: 20px;
+      min-width: 0;
+      padding: 2px 1px;
+      border-left: 1px solid var(--border-ruled);
       text-align: center;
+      overflow: visible;
     }
-    .lock-card h2 { margin-bottom: 8px; color: var(--primary-dark); }
-    .lock-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+
+    .ledger-cell:last-child {
+      border-left: none;
+    }
+
+    .date-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 68px;
+      height: 24px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 0 1px;
+      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-box:focus-within {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+    }
+
+    .date-seg {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      text-align: center;
+      font-size: 7.2px;
+      font-weight: 600;
+      padding: 0;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .date-seg.year-seg {
+      flex: 1.75;
+      min-width: 21px;
+    }
+
+    .date-seg:focus {
+      outline: none;
+      background-color: #f0fdf4;
+      border-radius: 3px;
+    }
+
+    .date-slash {
+      font-size: 7px;
+      color: #8c7b67;
+      padding: 0;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .cell-input {
+      width: 100%;
+      min-width: 0;
+      height: 24px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 1px 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: center;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cell-input:focus {
+      outline: none;
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
+    }
+
+    .check-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #9ca3af;
+      background-color: #ffffff;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .check-btn.is-checked {
+      border-color: var(--accent-green);
+      background-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .check-btn.is-submit {
+      border-color: var(--accent-green-dark);
+      background-color: #ecfdf5;
+      color: var(--accent-green-dark);
+    }
+
+    .check-btn.is-submit:hover {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .page-nav-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid #d6c6ac;
+      background-color: #f7f3eb;
+      color: #1b4332;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .page-nav-btn:hover:not(:disabled) {
+      background-color: #1b4332;
+      border-color: #1b4332;
+      color: #fdf8ee;
+    }
+
+    .page-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .action-pill-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(31, 27, 22, 0.06);
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .action-pill-btn:hover {
+      box-shadow: 0 2px 5px rgba(31, 27, 22, 0.1);
+    }
+
+    .action-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .check-btn.is-submit {
+      width: 22px;
+      height: 22px;
+      border-color: #15803d;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(22, 163, 74, 0.28);
+    }
+
+    .check-btn.is-submit:hover {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      border-color: #14532d;
+      color: #ffffff;
+      box-shadow: 0 3px 7px rgba(22, 163, 74, 0.36);
+    }
+
+    .check-btn.is-submit:active {
+      transform: scale(0.92);
+    }
+
+    @keyframes entryPop {
+      0% {
+        background-color: #dcfce7;
+        transform: scale(0.992);
+      }
+      100% {
+        background-color: transparent;
+        transform: scale(1);
+      }
+    }
+
+    .row-just-added {
+      animation: entryPop 0.65s ease-out;
+    }
+
+
+    .status-scroll-box {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    .status-scroll-track {
+      display: inline-flex;
+      width: max-content;
+      white-space: nowrap;
+      animation: statusTickerScroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes statusTickerScroll {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .page-jump-input {
+      width: 34px;
+      height: 22px;
+      border-radius: 8px;
+      border: 1px solid #cbb896;
+      background-color: #f7f3eb;
+      color: #1b4332;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 2px;
+      line-height: 1;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .page-jump-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+    }
+
+    /* Push summary cards cleanly upward so full button and "کل رقم" are completely visible above any bottom logo/badge */
+    .summary-bar {
+      position: relative;
+      z-index: 35;
+      margin-top: 0px;
+      margin-bottom: 58px;
+      transform: translateY(-8px);
+    }
+
+    .summary-card-btn {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      overflow: visible;
+    }
+
+    .summary-card-label {
+      font-size: 11px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .summary-card-value {
+      font-size: 15px;
+      line-height: 1.3;
+      margin-top: 2px;
+      overflow: visible;
+    }
   </style>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1b4332" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="کير کاتو" />
 </head>
-<body>
+<body class="h-dvh max-h-dvh overflow-hidden flex flex-col bg-[#f7f3eb] text-[#1f1b16]">
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HP44QJ4"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P72T32BF"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <header>
-    <div class="header-top">
-      <div>
-        <div class="brand-title">الحافظ ڊيري — Al-Hafiz-Dairy</div>
-        <div class="brand-sub">30-Page Sindhi Dairy Ledger • Firebase &amp; Offline Ready</div>
+  <header class="w-full shrink-0">
+    <div class="marquee-shell" aria-label="قرآني ۽ دعائي پٽي">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">وَفِي أَمْوَالِنَا <span class="text-amber-300">✦</span></span>
+          <span class="marquee-item">وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ <span class="text-amber-300">✦</span></span>
+          <span class="marquee-item">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا <span class="text-amber-300">✦</span></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">وَفِي أَمْوَالِنَا <span class="text-amber-300">✦</span></span>
+          <span class="marquee-item">وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ <span class="text-amber-300">✦</span></span>
+          <span class="marquee-item">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا <span class="text-amber-300">✦</span></span>
+        </div>
       </div>
-      <div class="status-pill" id="netStatus">Online • Ready</div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="notice-banner" id="remoteNoticeBanner"></div>
-
-    <div class="card">
-      <div class="page-badge" id="pageIndicator">صفحو 1 / 30 — Page 1 of 30</div>
-      <div class="grid-2">
-        <div>
-          <label for="pageSelect">صفحو چونڊيو (Page 1–30)</label>
-          <select id="pageSelect"></select>
-        </div>
-        <div>
-          <label for="customerName">گراهڪ / کاتي جو نالو (Ledger Name)</label>
-          <input type="text" id="customerName" placeholder="مثال: حافظ نثار احمد / کاتو نمبر 1" />
-        </div>
-        <div>
-          <label for="milkRate">کير جو اگهه (Rate / Litre)</label>
-          <input type="number" id="milkRate" step="0.5" min="0" placeholder="0" />
-        </div>
-        <div>
-          <label for="pageNotes">نوٽس (Notes)</label>
-          <input type="text" id="pageNotes" placeholder="اضافي تفصيل" />
-        </div>
+  <main class="vertical-app-shell flex-1 min-h-0 px-2.5 pt-1.5 pb-1 flex flex-col justify-between gap-1">
+    <!-- Top Bismillah Bar: Editable Active Page on Right, Total Pages on Left -->
+    <div class="bg-[#fffdf9] border border-[#dfd2bc] rounded-xl px-2 py-1 shadow-sm flex items-center justify-between gap-1.5 shrink-0">
+      <div class="flex items-center shrink-0" dir="ltr">
+        <input
+          id="activePageNumber"
+          type="number"
+          min="1"
+          max="30"
+          value="1"
+          title="صفحو نمبر لکو (1 کان 30)"
+          aria-label="صفحو نمبر"
+          class="page-jump-input num-font"
+        />
       </div>
 
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>تاريخ (Date)</th>
-              <th>کير (Litres)</th>
-              <th>رقم (Amount)</th>
-              <th>ادائيگي (Paid)</th>
-              <th>بقايا (Balance)</th>
-            </tr>
-          </thead>
-          <tbody id="ledgerRows"></tbody>
-        </table>
+      <div class="flex items-center justify-center flex-1 min-w-0">
+        <p class="w-full text-[13px] font-bold text-[#1b4332] leading-tight text-center truncate">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
       </div>
 
-      <div class="summary-box">
-        <span id="totalLitresText">ڪل کير: 0 L</span>
-        <span id="totalAmountText">ڪل رقم: 0</span>
-        <span id="totalPaidText">ادا ٿيل: 0</span>
-        <span id="netBalanceText">بقايا: 0</span>
+      <button
+        id="prevPageBtn"
+        type="button"
+        title="پويون صفحو پلٽيو (ڪل 30 صفحا)"
+        aria-label="پويون صفحو"
+        class="num-font min-w-[28px] h-[22px] px-1.5 rounded-lg bg-[#f7f3eb] hover:bg-[#efe8da] border border-[#d6c6ac] text-[10.5px] font-bold text-[#6e6253] inline-flex items-center justify-center cursor-pointer transition shrink-0"
+      >
+        <span id="totalPagesNumber">30</span>
+      </button>
+    </div>
+
+    <!-- 30-Page Notebook Section with Realistic Page-Flip -->
+    <section
+      id="notebookStage"
+      aria-label="کير کاتي جو 30 صفحن وارو رجسٽر"
+      class="notebook-stage border border-[#d6c6ac] rounded-xl overflow-hidden flex-1 min-h-0 flex flex-col"
+    >
+      <div id="pageFlipLeaf" class="page-flip-leaf" aria-hidden="true"></div>
+
+      <div id="notebookSheet" class="notebook-sheet flex-1 min-h-0">
+        <div class="ledger-grid bg-gradient-to-b from-[#f3ecdc] to-[#e7dcc4] border-b border-[#cbb896] text-[10px] font-extrabold text-[#1b4332] whitespace-nowrap overflow-visible shrink-0">
+          <div class="ledger-cell py-1.5">تاريخ</div>
+          <div class="ledger-cell py-1.5">کير</div>
+          <div class="ledger-cell py-1.5">ريٽ</div>
+          <div class="ledger-cell py-1.5">رقم</div>
+          <div class="ledger-cell py-1.5 px-1.5 overflow-visible"><span class="inline-block px-0.5">تصديق</span></div>
+        </div>
+
+        <form
+          id="ledgerForm"
+          class="ledger-grid bg-[#f8f3e8] border-b border-[#d6c6ac] shrink-0"
+          autocomplete="off"
+        >
+          <div class="ledger-cell py-1">
+            <div class="date-box" dir="ltr">
+              <input
+                id="dayInput"
+                type="number"
+                min="1"
+                max="31"
+                value="24"
+                aria-label="ڏينهن"
+                class="date-seg num-font"
+              />
+              <span class="date-slash">/</span>
+              <input
+                id="monthInput"
+                type="number"
+                min="1"
+                max="12"
+                value="11"
+                aria-label="مهينو"
+                class="date-seg num-font"
+              />
+              <span class="date-slash">/</span>
+              <input
+                id="yearInput"
+                type="number"
+                min="2000"
+                max="2100"
+                value="2026"
+                aria-label="سال"
+                class="date-seg year-seg num-font"
+              />
+            </div>
+          </div>
+
+          <div class="ledger-cell py-1">
+            <input
+              id="milkInput"
+              type="number"
+              step="any"
+              min="0"
+              placeholder="0"
+              aria-label="کير"
+              class="cell-input num-font"
+            />
+          </div>
+
+          <div class="ledger-cell py-1">
+            <input
+              id="rateInput"
+              type="number"
+              step="any"
+              min="0"
+              placeholder="0"
+              aria-label="ريٽ"
+              class="cell-input num-font"
+            />
+          </div>
+
+          <div class="ledger-cell py-1">
+            <span
+              id="liveAmountDisplay"
+              class="num-font text-[10px] font-bold text-[#1b4332] truncate w-full"
+            >
+              0
+            </span>
+          </div>
+
+          <div class="ledger-cell py-1">
+            <button
+              id="addEntryBtn"
+              type="submit"
+              title="داخل ڪريو"
+              aria-label="داخل ڪريو"
+              class="check-btn is-submit"
+            >
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <div id="ruledRowsContainer" class="divide-y divide-[#e3d8c5] flex-1 min-h-0 grid grid-rows-10"></div>
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-1 px-0.5 shrink-0">
+      <!-- Full-width Flash / Status Message Strip so text is never clipped between buttons -->
+      <div id="statusStripBox" class="status-scroll-box min-h-[18px] px-2 py-0.5 rounded-lg bg-[#fffdf9]/90 border border-[#e3d8c5] flex items-center justify-center">
+        <p id="statusMessage" class="text-[10.5px] font-semibold text-[#1b4332] leading-tight text-center w-full transition-all duration-500 ease-out opacity-100 translate-y-0"></p>
       </div>
 
-      <div class="btn-row">
-        <button class="btn btn-primary" id="savePageBtn">محفوظ ڪريو (Save)</button>
-        <button class="btn btn-outline" id="exportJsonBtn">بيڪ اپ ڊائون لوڊ (Backup JSON)</button>
-        <button class="btn btn-outline" id="importTriggerBtn">ري اسٽور (Restore JSON)</button>
-        <input type="file" id="importFileInput" accept="application/json" style="display:none;" />
-        <button class="btn btn-outline" id="togglePinBtn">PIN لاڪ سيٽنگ</button>
+      <!-- Action Buttons Row: PIN & Sound on right, Clear & Backup on left -->
+      <div class="flex items-center justify-between gap-1">
+        <div class="flex items-center gap-1 shrink-0">
+          <button
+            id="changePinBtn"
+            type="button"
+            class="action-pill-btn bg-[#fffdf9] hover:bg-[#efe8da] text-[#1f1b16] border border-[#cbb896]"
+          >
+            <span>🔒</span>
+            <span>PIN تبديل ڪريو</span>
+          </button>
+          <button
+            id="toggleSoundBtn"
+            type="button"
+            title="ورق پلٽڻ جي آواز آن/آف"
+            aria-label="ورق پلٽڻ جي آواز"
+            class="action-pill-btn bg-[#ecfdf5] hover:bg-[#dcfce7] text-[#14532d] border border-[#bbf7d0]"
+          >
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel">آواز</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button
+            id="openClearModalBtn"
+            type="button"
+            class="action-pill-btn bg-red-50 hover:bg-red-100 text-red-700 border border-red-200"
+          >
+            <span>🗑️</span>
+            <span>صاف ڪريو</span>
+          </button>
+          <button
+            id="openBackupBtn"
+            type="button"
+            title="ڊيٽا جو بئڪ اپ يا بحالي"
+            aria-label="بئڪ اپ"
+            class="action-pill-btn bg-[#f0fdf4] hover:bg-[#dcfce7] text-[#1b4332] border border-[#86efac]"
+          >
+            <span>💾</span>
+            <span>بئڪ اپ</span>
+          </button>
+        </div>
       </div>
     </div>
+
+    <section
+      aria-label="مجموعي حساب"
+      class="summary-bar grid grid-cols-2 gap-2 w-full shrink-0"
+    >
+      <button
+        id="milkSummaryCard"
+        type="button"
+        title="صفحي ۽ سڀني صفحن جي مجموعي وچ ۾ مٽايو"
+        class="summary-card-btn bg-[#fffdf9] border border-[#d6c6ac] shadow-sm flex flex-col items-center justify-center min-w-0 cursor-pointer hover:bg-[#fcf9f2] transition"
+      >
+        <span id="totalMilkLabel" class="summary-card-label font-semibold text-[#6e6253]">
+          ڪل کير
+        </span>
+        <span
+          id="totalMilkValue"
+          class="summary-card-value num-font font-bold text-[#1f1b16] break-all"
+        >
+          0
+        </span>
+      </button>
+
+      <button
+        id="amountSummaryCard"
+        type="button"
+        title="صفحي ۽ سڀني صفحن جي مجموعي وچ ۾ مٽايو"
+        class="summary-card-btn bg-[#fffdf9] border border-[#d6c6ac] shadow-sm flex flex-col items-center justify-center min-w-0 cursor-pointer hover:bg-[#fcf9f2] transition"
+      >
+        <span id="totalAmountLabel" class="summary-card-label font-semibold text-[#6e6253]">
+          ڪل رقم
+        </span>
+        <span
+          id="totalAmountValue"
+          class="summary-card-value num-font font-bold text-[#15803d] break-all"
+        >
+          0
+        </span>
+      </button>
+    </section>
   </main>
 
-  <div class="lock-overlay" id="lockOverlay">
-    <div class="lock-card">
-      <h2>PIN تصديق (PIN Lock)</h2>
-      <p>کاتي کولڻ لاءِ پنهنجو 4 انگن جو PIN داخل ڪريو</p>
-      <input type="password" id="pinInput" maxlength="8" placeholder="••••" style="text-align:center;font-size:1.2rem;letter-spacing:6px;margin-bottom:10px;" />
-      <button class="btn btn-primary" style="width:100%;" id="unlockBtn">کوليو (Unlock)</button>
-      <div id="pinError" style="color:#b71c1c;font-size:0.82rem;margin-top:8px;"></div>
+  <div
+    id="pinModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pinModalTitle"
+  >
+    <form
+      id="pinForm"
+      class="bg-[#fffdf9] border border-[#d6c6ac] rounded-2xl max-w-xs w-full p-4 shadow-xl text-center"
+      autocomplete="off"
+    >
+      <h2 id="pinModalTitle" class="text-sm font-bold text-[#1f1b16]">
+        پئسا ڏيڻ واري جو نئون PIN ٺاهيو
+      </h2>
+      <p id="pinModalDesc" class="text-xs text-[#6e6253] mt-1.5 leading-relaxed">
+        پهرين دفعو PIN سيٽ ڪريو جيڪو صرف پئسا ڏيڻ واري وٽ هوندو.
+      </p>
+
+      <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="نئون PIN (گهٽ ۾ گهٽ 4 انگ)"
+        aria-label="PIN"
+        class="num-font mt-3 w-full h-10 rounded-xl border border-[#cfc0a7] bg-white px-3 text-sm font-bold tracking-widest text-[#1f1b16] focus:outline-none focus:border-[#16a34a]"
+      />
+
+      <input
+        id="pinConfirmInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="PIN ٻيهر لکو"
+        aria-label="PIN تصديق"
+        class="num-font hidden mt-2 w-full h-10 rounded-xl border border-[#cfc0a7] bg-white px-3 text-sm font-bold tracking-widest text-[#1f1b16] focus:outline-none focus:border-[#16a34a]"
+      />
+
+      <p id="pinErrorText" class="text-[11px] text-red-600 font-semibold mt-1.5 min-h-[16px]"></p>
+
+      <div class="grid grid-cols-2 gap-2 mt-3">
+        <button
+          id="cancelPinBtn"
+          type="button"
+          class="py-2 px-3 rounded-xl border border-[#d6c6ac] bg-[#f7f3eb] hover:bg-[#efe8da] text-xs font-semibold text-[#1f1b16] cursor-pointer"
+        >
+          منسوخ
+        </button>
+        <button
+          id="submitPinBtn"
+          type="submit"
+          class="py-2 px-3 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-xs font-semibold text-white cursor-pointer"
+        >
+          تصديق ڪريو
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div
+    id="clearModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clearModalTitle"
+  >
+    <div class="bg-[#fffdf9] border border-[#d6c6ac] rounded-2xl max-w-xs w-full p-4 shadow-xl text-center">
+      <h2 id="clearModalTitle" class="text-sm font-bold text-[#1f1b16]">
+        هن صفحي جون داخلائون صاف ڪرڻيون آهن؟
+      </h2>
+      <p id="clearModalDesc" class="text-xs text-[#6e6253] mt-1.5 leading-relaxed">
+        اهو عمل موجوده صفحي جون داخلائون صاف ڪري ڇڏيندو.
+      </p>
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button
+          id="cancelClearBtn"
+          type="button"
+          class="py-2 px-3 rounded-xl border border-[#d6c6ac] bg-[#f7f3eb] hover:bg-[#efe8da] text-xs font-semibold text-[#1f1b16] cursor-pointer"
+        >
+          منسوخ
+        </button>
+        <button
+          id="confirmClearBtn"
+          type="button"
+          class="py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white cursor-pointer"
+        >
+          ها، صاف ڪريو
+        </button>
+      </div>
     </div>
   </div>
 
-  <nav class="bottom-nav">
-    <button class="btn btn-outline" id="prevPageBtn">◀ پوئين صفحو</button>
-    <button class="btn btn-primary" id="quickSaveBtn">Save</button>
-    <button class="btn btn-outline" id="nextPageBtn">اڳيون صفحو ▶</button>
-  </nav>
-
   <script>
-    // Firebase Configuration for Al-Hafiz-Dairy
-    const firebaseConfig = {
-      apiKey: "AIzaSyAo8vCPZ072QhZG-p_1pDqNErFpuKy9iZE",
-      authDomain: "al-hafiz-dairy.firebaseapp.com",
-      projectId: "al-hafiz-dairy",
-      storageBucket: "al-hafiz-dairy.firebasestorage.app",
-      messagingSenderId: "713707987360",
-      appId: "1:713707987360:web:820daaeb3e5fde66f8c4c5",
-      measurementId: "G-PV46DVMHG6"
-    };
-    window.AL_HAFIZ_FIREBASE_CONFIG = firebaseConfig;
+    (function () {
+      'use strict';
 
-    const TOTAL_PAGES = 30;
-    const STORAGE_KEY = "al_hafiz_dairy_ledger_v1";
-    const PIN_KEY = "al_hafiz_dairy_pin_v1";
+      const LEGACY_STORAGE_KEY = 'sindhi_dairy_ledger_entries_default_v1';
+      const PAGES_STORAGE_KEY = 'sindhi_dairy_ledger_30pages_v1';
+      const CURRENT_PAGE_KEY = 'sindhi_dairy_ledger_current_page_v1';
+      const PIN_STORAGE_KEY = 'sindhi_dairy_payer_pin_default_v1';
+      const TOTAL_PAGES = 30;
+      const ROWS_PER_PAGE = 10;
 
-    let currentPage = 1;
-    let state = loadState();
+      const notebookStage = document.getElementById('notebookStage');
+      const notebookSheet = document.getElementById('notebookSheet');
+      const pageFlipLeaf = document.getElementById('pageFlipLeaf');
+      const pageIndicatorBadge = document.getElementById('pageIndicatorBadge');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const nextPageBtn = document.getElementById('nextPageBtn');
 
-    function createEmptyPage(pageNum) {
-      const rows = Array.from({ length: 10 }, (_, idx) => ({
-        date: `Day ${idx + 1}`,
-        litres: "",
-        amount: "",
-        paid: ""
-      }));
-      return {
-        title: `کاتي نمبر ${pageNum}`,
-        rate: "",
-        notes: "",
-        rows
-      };
-    }
+      const ledgerForm = document.getElementById('ledgerForm');
+      const dayInput = document.getElementById('dayInput');
+      const monthInput = document.getElementById('monthInput');
+      const yearInput = document.getElementById('yearInput');
+      const milkInput = document.getElementById('milkInput');
+      const rateInput = document.getElementById('rateInput');
+      const liveAmountDisplay = document.getElementById('liveAmountDisplay');
+      const ruledRowsContainer = document.getElementById('ruledRowsContainer');
+      const totalMilkLabel = document.getElementById('totalMilkLabel');
+      const totalAmountLabel = document.getElementById('totalAmountLabel');
+      const totalMilkValue = document.getElementById('totalMilkValue');
+      const totalAmountValue = document.getElementById('totalAmountValue');
+      const statusMessage = document.getElementById('statusMessage');
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.pages) return parsed;
-        }
-      } catch (e) {}
-      const pages = {};
-      for (let i = 1; i <= TOTAL_PAGES; i++) {
-        pages[i] = createEmptyPage(i);
+      const changePinBtn = document.getElementById('changePinBtn');
+      const pinModal = document.getElementById('pinModal');
+      const pinForm = document.getElementById('pinForm');
+      const pinModalTitle = document.getElementById('pinModalTitle');
+      const pinModalDesc = document.getElementById('pinModalDesc');
+      const pinInput = document.getElementById('pinInput');
+      const pinConfirmInput = document.getElementById('pinConfirmInput');
+      const pinErrorText = document.getElementById('pinErrorText');
+      const cancelPinBtn = document.getElementById('cancelPinBtn');
+
+      const openClearModalBtn = document.getElementById('openClearModalBtn');
+      const clearModal = document.getElementById('clearModal');
+      const clearModalTitle = document.getElementById('clearModalTitle');
+      const clearModalDesc = document.getElementById('clearModalDesc');
+      const cancelClearBtn = document.getElementById('cancelClearBtn');
+      const confirmClearBtn = document.getElementById('confirmClearBtn');
+
+      let pages = Array.from({ length: TOTAL_PAGES }, () => []);
+      let currentPage = 0; // 0-indexed (0..29 => صفحو 1..30)
+      let pendingRowIndex = null;
+      let pinModalMode = 'setup';
+      let isFlipping = false;
+
+      let statusHideTimer = null;
+      let statusClearTimer = null;
+      const UPDATE_RELEASE_ID = 'v34-2026-11-24';
+      const UPDATE_RELEASED_AT = new Date('2026-11-24T00:00:00+05:00').getTime();
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      const UPDATE_BANNER_TEXT =
+        'تازه اپ ڊيٽ (v34): تصديق جو لفظ مڪمل ظاهر، 10 سيڪنڊ سموتھ پيغام، ۽ 7 ڏينهن جي اپ ڊيٽ خبر هاڻي ايپ ۾ شو ٿي رهي آهي.';
+
+      function isUpdateNoticeActive() {
+        if (!UPDATE_RELEASED_AT || Number.isNaN(UPDATE_RELEASED_AT)) return false;
+        return Date.now() - UPDATE_RELEASED_AT <= SEVEN_DAYS_MS;
       }
-      return { pages };
-    }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      pushEvent("dairy_ledger_saved", { page: currentPage });
-    }
-
-    function pushEvent(eventName, params = {}) {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: eventName, ...params });
-    }
-
-    function renderPageSelect() {
-      const sel = document.getElementById("pageSelect");
-      sel.innerHTML = "";
-      for (let i = 1; i <= TOTAL_PAGES; i++) {
-        const opt = document.createElement("option");
-        opt.value = i;
-        opt.textContent = `صفحو ${i} — ${state.pages[i]?.title || "کاتي " + i}`;
-        if (i === currentPage) opt.selected = true;
-        sel.appendChild(opt);
+      function setStatusContent(text, isScrollingUpdate) {
+        if (!statusMessage) return;
+        if (isScrollingUpdate && text) {
+          statusMessage.classList.remove('w-full', 'text-center');
+          statusMessage.classList.add('status-scroll-track');
+          statusMessage.setAttribute('dir', 'ltr');
+          statusMessage.innerHTML =
+            '<span class="px-4 inline-block">' + text + '</span>' +
+            '<span class="px-4 inline-block" aria-hidden="true">' + text + '</span>';
+        } else {
+          statusMessage.classList.remove('status-scroll-track');
+          statusMessage.classList.add('w-full', 'text-center');
+          statusMessage.setAttribute('dir', 'rtl');
+          statusMessage.textContent = text || '';
+        }
       }
-    }
 
-    function renderPage(pageNum) {
-      currentPage = Math.max(1, Math.min(TOTAL_PAGES, Number(pageNum) || 1));
-      if (!state.pages[currentPage]) {
-        state.pages[currentPage] = createEmptyPage(currentPage);
+      function renderUpdateNoticeIfActive() {
+        if (!statusMessage) return false;
+        if (isUpdateNoticeActive()) {
+          statusMessage.classList.remove('opacity-0', '-translate-y-1');
+          statusMessage.classList.add('opacity-100', 'translate-y-0');
+          setStatusContent(UPDATE_BANNER_TEXT, true);
+          return true;
+        }
+        setStatusContent('', false);
+        return false;
       }
-      const p = state.pages[currentPage];
-      document.getElementById("pageIndicator").textContent = `صفحو ${currentPage} / ${TOTAL_PAGES} — Page ${currentPage} of ${TOTAL_PAGES}`;
-      document.getElementById("pageSelect").value = String(currentPage);
-      document.getElementById("customerName").value = p.title || "";
-      document.getElementById("milkRate").value = p.rate ?? "";
-      document.getElementById("pageNotes").value = p.notes || "";
 
-      const tbody = document.getElementById("ledgerRows");
-      tbody.innerHTML = "";
-
-      p.rows.forEach((row, idx) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><input type="text" data-idx="${idx}" data-field="date" value="${escapeAttr(row.date)}" /></td>
-          <td><input type="number" step="0.1" data-idx="${idx}" data-field="litres" value="${escapeAttr(row.litres)}" /></td>
-          <td><input type="number" step="0.01" data-idx="${idx}" data-field="amount" value="${escapeAttr(row.amount)}" /></td>
-          <td><input type="number" step="0.01" data-idx="${idx}" data-field="paid" value="${escapeAttr(row.paid)}" /></td>
-          <td class="row-balance">0</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      recalculateSummary();
-      pushEvent("dairy_page_view", { page_number: currentPage });
-    }
-
-    function escapeAttr(val) {
-      return String(val ?? "").replace(/"/g, "&quot;");
-    }
-
-    function collectCurrentPageFromDom() {
-      const p = state.pages[currentPage];
-      p.title = document.getElementById("customerName").value.trim() || `کاتي نمبر ${currentPage}`;
-      p.rate = document.getElementById("milkRate").value;
-      p.notes = document.getElementById("pageNotes").value;
-
-      const rateNum = parseFloat(p.rate);
-      const inputs = document.querySelectorAll("#ledgerRows input");
-      inputs.forEach((inp) => {
-        const idx = Number(inp.dataset.idx);
-        const field = inp.dataset.field;
-        p.rows[idx][field] = inp.value;
-      });
-
-      p.rows.forEach((row) => {
-        const litres = parseFloat(row.litres) || 0;
-        if ((!row.amount || row.amount === "") && !isNaN(rateNum) && rateNum > 0 && litres > 0) {
-          row.amount = (litres * rateNum).toFixed(2);
+      function showStatus(msg) {
+        if (!statusMessage) return;
+        if (statusHideTimer) {
+          clearTimeout(statusHideTimer);
+          statusHideTimer = null;
         }
-      });
-    }
-
-    function recalculateSummary() {
-      const p = state.pages[currentPage];
-      const rateNum = parseFloat(document.getElementById("milkRate").value);
-      let totalL = 0, totalAmt = 0, totalPaid = 0, runningBal = 0;
-
-      const trList = document.querySelectorAll("#ledgerRows tr");
-      p.rows.forEach((row, idx) => {
-        const litres = parseFloat(row.litres) || 0;
-        let amt = parseFloat(row.amount);
-        if (isNaN(amt)) {
-          amt = (!isNaN(rateNum) && rateNum > 0 && litres > 0) ? litres * rateNum : 0;
+        if (statusClearTimer) {
+          clearTimeout(statusClearTimer);
+          statusClearTimer = null;
         }
-        const paid = parseFloat(row.paid) || 0;
-        runningBal += (amt - paid);
-        totalL += litres;
-        totalAmt += amt;
-        totalPaid += paid;
 
-        if (trList[idx]) {
-          const balCell = trList[idx].querySelector(".row-balance");
-          if (balCell) balCell.textContent = runningBal.toFixed(0);
+        statusMessage.classList.remove('opacity-0', '-translate-y-1');
+        statusMessage.classList.add('opacity-100', 'translate-y-0');
+
+        if (msg) {
+          setStatusContent(msg, false);
+          statusHideTimer = setTimeout(() => {
+            if (statusMessage) {
+              statusMessage.classList.remove('opacity-100', 'translate-y-0');
+              statusMessage.classList.add('opacity-0', '-translate-y-1');
+            }
+            statusClearTimer = setTimeout(() => {
+              if (statusMessage) {
+                renderUpdateNoticeIfActive();
+                statusMessage.classList.remove('opacity-0', '-translate-y-1');
+                statusMessage.classList.add('opacity-100', 'translate-y-0');
+              }
+              statusClearTimer = null;
+            }, 500);
+            statusHideTimer = null;
+          }, 9500);
+        } else {
+          renderUpdateNoticeIfActive();
         }
-      });
+      }
 
-      document.getElementById("totalLitresText").textContent = `ڪل کير: ${totalL.toFixed(1)} L`;
-      document.getElementById("totalAmountText").textContent = `ڪل رقم: ${totalAmt.toFixed(0)}`;
-      document.getElementById("totalPaidText").textContent = `ادا ٿيل: ${totalPaid.toFixed(0)}`;
-      document.getElementById("netBalanceText").textContent = `بقايا: ${runningBal.toFixed(0)}`;
-    }
+      function formatNumber(num) {
+        if (!Number.isFinite(num) || Math.abs(num) < 1e-9) return '0';
+        const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+        return rounded.toLocaleString('en-US', {
+          maximumFractionDigits: 2
+        });
+      }
 
-    function handleSave() {
-      collectCurrentPageFromDom();
-      saveState();
-      renderPageSelect();
-      renderPage(currentPage);
-      alert("صفحو محفوظ ٿي ويو آهي (Saved successfully).");
-    }
-
-    function exportBackup() {
-      collectCurrentPageFromDom();
-      saveState();
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `al-hafiz-dairy-backup-page-${currentPage}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      pushEvent("dairy_backup_exported", { page: currentPage });
-    }
-
-    function importBackup(file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
+      function getSavedPin() {
         try {
-          const imported = JSON.parse(e.target.result);
-          if (imported && imported.pages) {
-            state = imported;
-            saveState();
-            renderPageSelect();
-            renderPage(currentPage);
-            alert("بيڪ اپ بحال ٿي ويو آهي (Backup restored).");
+          return localStorage.getItem(PIN_STORAGE_KEY) || '';
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function setSavedPin(newPin) {
+        try {
+          localStorage.setItem(PIN_STORAGE_KEY, newPin);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getFormattedDate() {
+        const d = Math.min(31, Math.max(1, parseInt(dayInput.value, 10) || 24));
+        const m = Math.min(12, Math.max(1, parseInt(monthInput.value, 10) || 11));
+        const y = Math.min(2100, Math.max(2000, parseInt(yearInput.value, 10) || 2026));
+        return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${String(y).padStart(4, '0')}`;
+      }
+
+      function computeLiveAmount() {
+        const milk = parseFloat(milkInput.value);
+        const rate = parseFloat(rateInput.value);
+        if (!Number.isFinite(milk) || !Number.isFinite(rate) || milk <= 0 || rate <= 0) {
+          liveAmountDisplay.textContent = '0';
+          return 0;
+        }
+        const total = milk * rate;
+        liveAmountDisplay.textContent = formatNumber(total);
+        return total;
+      }
+
+      function sanitizeEntriesList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        return rawList.slice(0, ROWS_PER_PAGE).map((item, idx) => ({
+          id: typeof item.id === 'string' ? item.id : `entry-${idx}-${Date.now()}`,
+          date: typeof item.date === 'string' ? item.date : '24/11/2026',
+          milk: Number(item.milk) || 0,
+          rate: Number(item.rate) || 0,
+          amount: Number(item.amount) || (Number(item.milk) || 0) * (Number(item.rate) || 0),
+          checked: item.checked === true
+        }));
+      }
+
+      function saveToStorage() {
+        try {
+          localStorage.setItem(PAGES_STORAGE_KEY, JSON.stringify(pages));
+          localStorage.setItem(CURRENT_PAGE_KEY, String(currentPage));
+        } catch (err) {
+          showStatus('اسٽوريج ۾ محفوظ ڪرڻ دوران مسئلو آيو.');
+        }
+      }
+
+      function loadFromStorage() {
+        pages = Array.from({ length: TOTAL_PAGES }, () => []);
+        try {
+          const rawPages = localStorage.getItem(PAGES_STORAGE_KEY);
+          if (rawPages) {
+            const parsed = JSON.parse(rawPages);
+            if (Array.isArray(parsed)) {
+              for (let p = 0; p < TOTAL_PAGES; p++) {
+                pages[p] = sanitizeEntriesList(parsed[p]);
+              }
+            }
           } else {
-            alert("غلط بيڪ اپ فائل (Invalid backup file).");
+            // Migrate any single-page entries from v9 to Page 1
+            const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (legacyRaw) {
+              pages[0] = sanitizeEntriesList(JSON.parse(legacyRaw));
+              saveToStorage();
+            }
+          }
+
+          const savedPage = parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10);
+          if (Number.isInteger(savedPage) && savedPage >= 0 && savedPage < TOTAL_PAGES) {
+            currentPage = savedPage;
           }
         } catch (err) {
-          alert("فائل پڙهڻ ۾ مسئلو آيو (Error reading file).");
+          pages = Array.from({ length: TOTAL_PAGES }, () => []);
+          currentPage = 0;
+          showStatus('محفوظ ڊيٽا پڙهڻ ۾ مسئلو آيو.');
+        }
+      }
+
+      function updatePageChrome() {
+        const pageNum = currentPage + 1;
+
+        if (totalMilkLabel) {
+          totalMilkLabel.textContent = `ڪل کير (صفحو ${pageNum})`;
+        }
+        if (totalAmountLabel) {
+          totalAmountLabel.textContent = 'ڪل رقم';
+        }
+        if (prevPageBtn) {
+          prevPageBtn.disabled = currentPage <= 0;
+        }
+        if (nextPageBtn) {
+          nextPageBtn.disabled = currentPage >= TOTAL_PAGES - 1;
+        }
+      }
+
+      function updateTotals() {
+        const entries = pages[currentPage] || [];
+        let sumMilk = 0;
+        let sumAmount = 0;
+
+        for (const item of entries) {
+          if (item.checked) {
+            sumMilk += Number(item.milk) || 0;
+            sumAmount += Number(item.amount) || 0;
+          }
+        }
+
+        totalMilkValue.textContent = formatNumber(sumMilk);
+        totalAmountValue.textContent = formatNumber(sumAmount);
+      }
+
+      function triggerRealPageTurn(targetPage, direction) {
+        if (targetPage < 0 || targetPage >= TOTAL_PAGES || targetPage === currentPage || isFlipping) {
+          return;
+        }
+        isFlipping = true;
+
+        // Play realistic 3D leaf turn while swapping to the target page
+        pageFlipLeaf.classList.remove('anim-next', 'anim-prev');
+        notebookSheet.classList.remove('reveal-flash');
+        void pageFlipLeaf.offsetWidth; // force reflow
+
+        pageFlipLeaf.classList.add(direction === 'next' ? 'anim-next' : 'anim-prev');
+
+        // Swap underlying sheet content slightly after curl starts so the revealed sheet is already the new page
+        setTimeout(() => {
+          currentPage = targetPage;
+          saveToStorage();
+          updatePageChrome();
+          renderRuledRows();
+          updateTotals();
+          notebookSheet.classList.add('reveal-flash');
+        }, 260);
+
+        setTimeout(() => {
+          pageFlipLeaf.classList.remove('anim-next', 'anim-prev');
+          notebookSheet.classList.remove('reveal-flash');
+          isFlipping = false;
+        }, 1070);
+      }
+
+      function goToNextPage(autoFlipped = false) {
+        if (currentPage >= TOTAL_PAGES - 1) {
+          showStatus('آخري صفحو (30 / 30) مڪمل ٿي چڪو آهي.');
+          return;
+        }
+        const nextIdx = currentPage + 1;
+        triggerRealPageTurn(nextIdx, 'next');
+        showStatus(
+          autoFlipped
+            ? `صفحو ${currentPage + 1} مڪمل ٿيو — پاڻمرادو صفحو ${nextIdx + 1} پلٽيو ويو`
+            : `صفحو ${currentPage + 1} تان صفحو ${nextIdx + 1} (${TOTAL_PAGES} مان) پلٽيو ويو`
+        );
+      }
+
+      function goToPrevPage() {
+        if (currentPage <= 0) return;
+        const prevIdx = currentPage - 1;
+        triggerRealPageTurn(prevIdx, 'prev');
+        showStatus(`صفحو ${currentPage + 1} تان صفحو ${prevIdx + 1} (${TOTAL_PAGES} مان) ڏانهن واپس ويا`);
+      }
+
+      function toggleRowCheck(rowIndex) {
+        const entries = pages[currentPage];
+        const entry = entries && entries[rowIndex];
+        if (!entry) return;
+        entry.checked = !entry.checked;
+        const addedRowIdx = pages[currentPage].length - 1;
+        saveToStorage();
+        renderRuledRows();
+        updateTotals();
+        if (addedRowIdx >= 0 && ruledRowsContainer.children[addedRowIdx]) {
+          ruledRowsContainer.children[addedRowIdx].classList.add('row-just-added');
+        }
+        showStatus(
+          entry.checked
+            ? `صفحو ${currentPage + 1}، سٽ ${rowIndex + 1} (${entry.date}) جي تصديق ٿي — رقم: ${formatNumber(entry.amount)}`
+            : `صفحو ${currentPage + 1}، سٽ ${rowIndex + 1} (${entry.date}) تان چيڪ هٽايو ويو`
+        );
+      }
+
+      function openPinModal(mode, rowIndex = null) {
+        pinModalMode = mode;
+        pendingRowIndex = rowIndex;
+        pinErrorText.textContent = '';
+        pinInput.value = '';
+        pinConfirmInput.value = '';
+
+        if (mode === 'setup') {
+          pinModalTitle.textContent = 'پئسا ڏيڻ واري جو نئون PIN ٺاهيو';
+          pinModalDesc.textContent = 'هي نئين ايپ آهي؛ پهرين پنهنجو نئون PIN سيٽ ڪريو ۽ ٻيهر لکو.';
+          pinInput.placeholder = 'نئون PIN (گهٽ ۾ گهٽ 4 انگ)';
+          pinConfirmInput.classList.remove('hidden');
+        } else if (mode === 'change') {
+          pinModalTitle.textContent = 'موجوده PIN لکو';
+          pinModalDesc.textContent = 'PIN تبديل ڪرڻ لاءِ اڳوڻو PIN داخل ڪريو.';
+          pinInput.placeholder = 'موجوده PIN';
+          pinConfirmInput.classList.add('hidden');
+        } else {
+          pinModalTitle.textContent = 'پئسا ڏيڻ واري جو PIN لکو';
+          pinModalDesc.textContent = 'تصديق لاءِ پنهنجو PIN داخل ڪريو.';
+          pinInput.placeholder = '• • • •';
+          pinConfirmInput.classList.add('hidden');
+        }
+
+        pinModal.classList.remove('hidden');
+        pinModal.classList.add('flex');
+        setTimeout(() => pinInput.focus(), 40);
+      }
+
+      function closePinModal() {
+        pinModal.classList.add('hidden');
+        pinModal.classList.remove('flex');
+        pendingRowIndex = null;
+        pinErrorText.textContent = '';
+        pinInput.value = '';
+        pinConfirmInput.value = '';
+      }
+
+      function handlePinSubmit(event) {
+        event.preventDefault();
+        const enteredPin = pinInput.value.trim();
+        const savedPin = getSavedPin();
+
+        if (!/^\d{4,8}$/.test(enteredPin)) {
+          pinErrorText.textContent = 'مھرباني ڪري 4 کان 8 انگن جو PIN لکو.';
+          return;
+        }
+
+        if (pinModalMode === 'setup') {
+          const confirmPin = pinConfirmInput.value.trim();
+          if (enteredPin !== confirmPin) {
+            pinErrorText.textContent = 'ٻئي PIN هڪجهڙا ناهن.';
+            return;
+          }
+          if (!setSavedPin(enteredPin)) {
+            pinErrorText.textContent = 'PIN محفوظ نه ٿي سگهيو.';
+            return;
+          }
+          const rowIdx = pendingRowIndex;
+          closePinModal();
+          if (rowIdx !== null) {
+            toggleRowCheck(rowIdx);
+          } else {
+            showStatus('نئون PIN محفوظ ٿي ويو.');
+          }
+          return;
+        }
+
+        if (pinModalMode === 'change') {
+          if (!savedPin || enteredPin === savedPin) {
+            pinModalMode = 'setup';
+            pinModalTitle.textContent = 'نئون PIN سيٽ ڪريو';
+            pinModalDesc.textContent = 'هاڻي پئسا ڏيڻ واري جو نئون PIN لکو ۽ ٻيهر پڪ ڪريو.';
+            pinInput.value = '';
+            pinConfirmInput.value = '';
+            pinConfirmInput.classList.remove('hidden');
+            pinErrorText.textContent = '';
+            pinInput.focus();
+          } else {
+            pinErrorText.textContent = 'غلط PIN! صرف پئسا ڏيڻ وارو صحيح PIN ڄاڻي ٿو.';
+          }
+          return;
+        }
+
+        if (enteredPin === savedPin) {
+          const rowIdx = pendingRowIndex;
+          closePinModal();
+          if (rowIdx !== null) {
+            toggleRowCheck(rowIdx);
+          }
+        } else {
+          pinErrorText.textContent = 'غلط PIN! چيڪ نه ٿو ٿي سگهي.';
+        }
+      }
+
+      function handleCheckClick(rowIndex) {
+        const entries = pages[currentPage] || [];
+        if (!entries[rowIndex]) return;
+        const savedPin = getSavedPin();
+        if (!savedPin) {
+          openPinModal('setup', rowIndex);
+        } else {
+          openPinModal('verify', rowIndex);
+        }
+      }
+
+      function renderRuledRows() {
+        const entries = pages[currentPage] || [];
+        ruledRowsContainer.innerHTML = '';
+
+        for (let i = 0; i < ROWS_PER_PAGE; i++) {
+          const entry = entries[i] || null;
+          const row = document.createElement('div');
+          row.className = `ledger-grid h-full min-h-0 ${i % 2 === 1 ? 'bg-[#fbf8f2]' : 'bg-[#fffdf9]'}`;
+
+          const dateCell = document.createElement('div');
+          dateCell.className = 'ledger-cell';
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'num-font text-[8.5px] sm:text-[9.5px] font-medium text-[#3a2f23] truncate';
+          dateSpan.textContent = entry ? entry.date : '—';
+          dateCell.appendChild(dateSpan);
+
+          const milkCell = document.createElement('div');
+          milkCell.className = 'ledger-cell';
+          const milkSpan = document.createElement('span');
+          milkSpan.className = 'num-font text-[9.5px] sm:text-[10.5px] font-medium text-[#1f1b16] truncate';
+          milkSpan.textContent = entry ? formatNumber(entry.milk) : '—';
+          milkCell.appendChild(milkSpan);
+
+          const rateCell = document.createElement('div');
+          rateCell.className = 'ledger-cell';
+          const rateSpan = document.createElement('span');
+          rateSpan.className = 'num-font text-[9.5px] sm:text-[10.5px] font-medium text-[#1f1b16] truncate';
+          rateSpan.textContent = entry ? formatNumber(entry.rate) : '—';
+          rateCell.appendChild(rateSpan);
+
+          const amountCell = document.createElement('div');
+          amountCell.className = 'ledger-cell';
+          const amountSpan = document.createElement('span');
+          amountSpan.className = 'num-font text-[9.5px] sm:text-[10.5px] font-bold text-[#15803d] truncate';
+          amountSpan.textContent = entry ? formatNumber(entry.amount) : '—';
+          amountCell.appendChild(amountSpan);
+
+          const checkCell = document.createElement('div');
+          checkCell.className = 'ledger-cell';
+          if (entry) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `check-btn ${entry.checked ? 'is-checked' : ''}`;
+            btn.setAttribute('aria-label', entry.checked ? 'چيڪ هٽايو (PIN ضروري)' : 'چيڪ ڪريو (PIN ضروري)');
+            btn.innerHTML =
+              '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            btn.addEventListener('click', () => handleCheckClick(i));
+            checkCell.appendChild(btn);
+          } else {
+            const placeholderDash = document.createElement('span');
+            placeholderDash.className = 'text-[10px] text-[#cbbba0] select-none';
+            placeholderDash.textContent = '·';
+            checkCell.appendChild(placeholderDash);
+          }
+
+          row.appendChild(dateCell);
+          row.appendChild(milkCell);
+          row.appendChild(rateCell);
+          row.appendChild(amountCell);
+          row.appendChild(checkCell);
+          ruledRowsContainer.appendChild(row);
+        }
+      }
+
+      function handleAddEntry(event) {
+        event.preventDefault();
+
+        const milk = parseFloat(milkInput.value);
+        const rate = parseFloat(rateInput.value);
+
+        if (Number.isFinite(milk) && milk > 0 && (!Number.isFinite(rate) || rate <= 0) && document.activeElement === milkInput) {
+          rateInput.focus();
+          showStatus('هاڻي ريٽ لکو');
+          return;
+        }
+
+        if (!Number.isFinite(milk) || milk <= 0 || !Number.isFinite(rate) || rate <= 0) {
+          showStatus('مھرباني ڪري کير ۽ ريٽ جا صحيح انگ لکو.');
+          return;
+        }
+
+        // If current page already has 10 rows, flip to the next available page first
+        if (pages[currentPage].length >= ROWS_PER_PAGE) {
+          if (currentPage < TOTAL_PAGES - 1) {
+            goToNextPage(true);
+            showStatus(`هي صفحو ڀرجي ويو آهي؛ هاڻي صفحو ${currentPage + 2} تي داخلا ڪريو.`);
+          } else {
+            showStatus('سڀ 30 صفحا مڪمل ٿي ويا آهن.');
+          }
+          return;
+        }
+
+        const formattedDate = getFormattedDate();
+        const amount = milk * rate;
+
+        pages[currentPage].push({
+          id: `entry-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          date: formattedDate,
+          milk,
+          rate,
+          amount,
+          checked: false
+        });
+
+        saveToStorage();
+        renderRuledRows();
+        updateTotals();
+
+        milkInput.value = '';
+        rateInput.value = '';
+        liveAmountDisplay.textContent = '0';
+
+        // When the 10th row on the current page is filled, automatically turn the page like a real copy!
+        if (pages[currentPage].length >= ROWS_PER_PAGE && currentPage < TOTAL_PAGES - 1) {
+          setTimeout(() => {
+            goToNextPage(true);
+            milkInput.focus();
+          }, 520);
+        } else {
+          milkInput.focus();
+          showStatus(`صفحو ${currentPage + 1}، سٽ ${pages[currentPage].length} (${formattedDate}) تي کير ${formatNumber(milk)} × ريٽ ${formatNumber(rate)} = ${formatNumber(amount)} شامل ڪئي وئي`);
+        }
+      }
+
+      function openClearModal() {
+        const pageNum = currentPage + 1;
+        if (clearModalTitle) {
+          clearModalTitle.textContent = `صفحو ${pageNum} صاف ڪرڻو آهي؟`;
+        }
+        if (clearModalDesc) {
+          clearModalDesc.textContent = `اهو عمل صرف صفحو ${pageNum} جون داخلائون صاف ڪندو؛ باقي صفحا محفوظ رهندا.`;
+        }
+        clearModal.classList.remove('hidden');
+        clearModal.classList.add('flex');
+      }
+
+      function closeClearModal() {
+        clearModal.classList.add('hidden');
+        clearModal.classList.remove('flex');
+      }
+
+      function confirmClear() {
+        pages[currentPage] = [];
+        saveToStorage();
+        milkInput.value = '';
+        rateInput.value = '';
+        liveAmountDisplay.textContent = '0';
+        renderRuledRows();
+        updateTotals();
+        closeClearModal();
+        showStatus(`صفحو ${currentPage + 1} جون سڀ داخلائون ۽ لائينون صاف ڪيون ويون؛ باقي صفحا محفوظ آهن.`);
+      }
+
+      // Touch swipe support on the notebook stage to flip pages like a physical copy
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      notebookStage.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      notebookStage.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            // RTL physical copy: swipe left-to-right turns to next page; swipe right-to-left goes back
+            if (dx > 0) {
+              goToNextPage(false);
+            } else {
+              goToPrevPage();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      function registerInlineServiceWorker() {
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        }
+      }
+
+      if (prevPageBtn) prevPageBtn.addEventListener('click', goToPrevPage);
+      if (nextPageBtn) nextPageBtn.addEventListener('click', () => goToNextPage(false));
+
+      milkInput.addEventListener('input', computeLiveAmount);
+      rateInput.addEventListener('input', computeLiveAmount);
+      ledgerForm.addEventListener('submit', handleAddEntry);
+
+      changePinBtn.addEventListener('click', () => {
+        if (!getSavedPin()) {
+          openPinModal('setup', null);
+        } else {
+          openPinModal('change', null);
+        }
+      });
+      pinForm.addEventListener('submit', handlePinSubmit);
+      cancelPinBtn.addEventListener('click', closePinModal);
+      pinModal.addEventListener('click', (e) => {
+        if (e.target === pinModal) closePinModal();
+      });
+
+      openClearModalBtn.addEventListener('click', openClearModal);
+      cancelClearBtn.addEventListener('click', closeClearModal);
+      confirmClearBtn.addEventListener('click', confirmClear);
+      clearModal.addEventListener('click', (e) => {
+        if (e.target === clearModal) closeClearModal();
+      });
+
+      const SOUND_PREF_KEY = 'sindhi_dairy_page_sound_v1';
+      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const milkSummaryCard = document.getElementById('milkSummaryCard');
+      const amountSummaryCard = document.getElementById('amountSummaryCard');
+
+      let soundEnabled = true;
+      let showAllPagesTotal = false;
+      let audioCtx = null;
+
+      function loadSoundPref() {
+        try {
+          const val = localStorage.getItem(SOUND_PREF_KEY);
+          soundEnabled = val === null ? true : val === '1';
+        } catch (_) {
+          soundEnabled = true;
+        }
+        updateSoundButtonUI();
+      }
+
+      function updateSoundButtonUI() {
+        if (!soundIcon || !soundLabel) return;
+        if (soundEnabled) {
+          soundIcon.textContent = '🔊';
+          soundLabel.textContent = 'آواز';
+          toggleSoundBtn.classList.remove('opacity-60');
+        } else {
+          soundIcon.textContent = '🔇';
+          soundLabel.textContent = 'بند';
+          toggleSoundBtn.classList.add('opacity-60');
+        }
+      }
+
+      function playPaperTurnSound() {
+        if (!soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+
+          const duration = 0.34;
+          const sampleRate = audioCtx.sampleRate;
+          const length = Math.floor(sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+
+          // Soft filtered paper rustle envelope (gentle attack + natural brush decay)
+          for (let i = 0; i < length; i++) {
+            const t = i / length;
+            const env = Math.sin(Math.min(1, t * 2.4) * Math.PI) * Math.pow(1 - t, 1.45);
+            const white = Math.random() * 2 - 1;
+            data[i] = white * env * 0.28;
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const bandpass = audioCtx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.setValueAtTime(1450, audioCtx.currentTime);
+          bandpass.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + duration);
+          bandpass.Q.value = 1.1;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+          noise.connect(bandpass);
+          bandpass.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start();
+        } catch (_) {
+          // Ignore audio restrictions on unsupported browsers
+        }
+      }
+
+      // Hook realistic paper sound into page turns
+      const _origTriggerTurn = triggerRealPageTurn;
+      triggerRealPageTurn = function (targetPage, direction) {
+        if (targetPage >= 0 && targetPage < TOTAL_PAGES && targetPage !== currentPage && !isFlipping) {
+          playPaperTurnSound();
+        }
+        return _origTriggerTurn(targetPage, direction);
+      };
+
+      function jumpToPageNumber(rawVal) {
+        const cleaned = String(rawVal || '').replace(/[^0-9]/g, '');
+        if (!cleaned) return;
+        const pageNum = parseInt(cleaned, 10);
+        if (!Number.isInteger(pageNum)) return;
+        const clamped = Math.max(1, Math.min(TOTAL_PAGES, pageNum));
+        const targetIdx = clamped - 1;
+        if (targetIdx === currentPage) {
+          const activeEl = document.getElementById('activePageNumber');
+          if (activeEl) activeEl.value = String(clamped);
+          return;
+        }
+        const dir = targetIdx > currentPage ? 'next' : 'prev';
+        triggerRealPageTurn(targetIdx, dir);
+        showStatus(`سڌو صفحو ${clamped} (${TOTAL_PAGES} مان) کلي ويو`);
+      }
+
+      // Override updatePageChrome & updateTotals so right shows active page, left shows total pages,
+      // and bottom total labels stay clean without page numbers.
+      const _origUpdatePageChrome = updatePageChrome;
+      updatePageChrome = function () {
+        _origUpdatePageChrome();
+        const activeEl = document.getElementById('activePageNumber');
+        const totalEl = document.getElementById('totalPagesNumber');
+        if (activeEl && document.activeElement !== activeEl) {
+          activeEl.value = String(currentPage + 1);
+        }
+        if (totalEl) totalEl.textContent = String(TOTAL_PAGES);
+        if (showAllPagesTotal) {
+          if (totalMilkLabel) totalMilkLabel.textContent = 'ڪل کير (سڀ صفحا)';
+          if (totalAmountLabel) totalAmountLabel.textContent = 'ڪل رقم (سڀ صفحا)';
+        } else {
+          if (totalMilkLabel) totalMilkLabel.textContent = 'ڪل کير';
+          if (totalAmountLabel) totalAmountLabel.textContent = 'ڪل رقم';
         }
       };
-      reader.readAsText(file);
-    }
 
-    function checkPinLock() {
-      const savedPin = localStorage.getItem(PIN_KEY);
-      if (savedPin) {
-        document.getElementById("lockOverlay").style.display = "flex";
-      }
-    }
-
-    function setupPin() {
-      const existing = localStorage.getItem(PIN_KEY);
-      if (existing) {
-        const removePin = confirm("PIN لاڪ اڳي ئي سيٽ آهي. ڇا توهان ان کي ختم ڪرڻ چاهيو ٿا؟");
-        if (removePin) {
-          localStorage.removeItem(PIN_KEY);
-          alert("PIN ختم ڪيو ويو.");
+      const _origUpdateTotals = updateTotals;
+      updateTotals = function () {
+        if (!showAllPagesTotal) {
+          _origUpdateTotals();
+          updatePageChrome();
+          return;
         }
-        return;
-      }
-      const newPin = prompt("نئون PIN داخل ڪريو (گھٽ ۾ گھٽ 4 انگ):");
-      if (newPin && newPin.trim().length >= 4) {
-        localStorage.setItem(PIN_KEY, newPin.trim());
-        alert("PIN محفوظ ٿي ويو.");
-      }
-    }
+        let sumMilk = 0;
+        let sumAmount = 0;
+        for (let p = 0; p < TOTAL_PAGES; p++) {
+          for (const item of pages[p] || []) {
+            if (item.checked) {
+              sumMilk += Number(item.milk) || 0;
+              sumAmount += Number(item.amount) || 0;
+            }
+          }
+        }
+        totalMilkValue.textContent = formatNumber(sumMilk);
+        totalAmountValue.textContent = formatNumber(sumAmount);
+        updatePageChrome();
+      };
 
-    function updateOnlineStatus() {
-      const el = document.getElementById("netStatus");
-      el.textContent = navigator.onLine ? "Online • Firebase Ready" : "Offline Mode";
-    }
-
-    document.getElementById("pageSelect").addEventListener("change", (e) => {
-      collectCurrentPageFromDom();
-      saveState();
-      renderPage(e.target.value);
-    });
-    document.getElementById("prevPageBtn").addEventListener("click", () => {
-      collectCurrentPageFromDom();
-      saveState();
-      renderPage(currentPage - 1);
-    });
-    document.getElementById("nextPageBtn").addEventListener("click", () => {
-      collectCurrentPageFromDom();
-      saveState();
-      renderPage(currentPage + 1);
-    });
-    document.getElementById("savePageBtn").addEventListener("click", handleSave);
-    document.getElementById("quickSaveBtn").addEventListener("click", handleSave);
-    document.getElementById("exportJsonBtn").addEventListener("click", exportBackup);
-    document.getElementById("importTriggerBtn").addEventListener("click", () => {
-      document.getElementById("importFileInput").click();
-    });
-    document.getElementById("importFileInput").addEventListener("change", (e) => {
-      if (e.target.files[0]) importBackup(e.target.files[0]);
-    });
-    document.getElementById("togglePinBtn").addEventListener("click", setupPin);
-    document.getElementById("unlockBtn").addEventListener("click", () => {
-      const entered = document.getElementById("pinInput").value;
-      const savedPin = localStorage.getItem(PIN_KEY);
-      if (entered === savedPin) {
-        document.getElementById("lockOverlay").style.display = "none";
-        document.getElementById("pinInput").value = "";
-        document.getElementById("pinError").textContent = "";
-      } else {
-        document.getElementById("pinError").textContent = "غلط PIN (Incorrect PIN)";
+      function toggleSummaryScope() {
+        showAllPagesTotal = !showAllPagesTotal;
+        updateTotals();
+        showStatus(
+          showAllPagesTotal
+            ? 'مجموعي حساب: سڀني 30 صفحن جو چيڪ ٿيل کير ۽ رقم جو مجموعو ڏيکارجي رهيو آهي'
+            : `مجموعي حساب: هاڻي صرف صفحو ${currentPage + 1} جو چيڪ ٿيل کير ۽ رقم جو مجموعو ڏيکارجي رهيو آهي`
+        );
       }
-    });
-    document.getElementById("ledgerRows").addEventListener("input", recalculateSummary);
-    document.getElementById("milkRate").addEventListener("input", recalculateSummary);
-    window.addEventListener("online", updateOnlineStatus);
-    window.addEventListener("offline", updateOnlineStatus);
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      if (toggleSoundBtn) {
+        toggleSoundBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          try {
+            localStorage.setItem(SOUND_PREF_KEY, soundEnabled ? '1' : '0');
+          } catch (_) {}
+          updateSoundButtonUI();
+          if (soundEnabled) playPaperTurnSound();
+          showStatus(soundEnabled ? 'ورق پلٽڻ جي آواز آن ڪئي وئي آهي' : 'ورق پلٽڻ جي آواز بند ڪئي وئي آهي');
+        });
+      }
+
+      if (milkSummaryCard) milkSummaryCard.addEventListener('click', toggleSummaryScope);
+      if (amountSummaryCard) amountSummaryCard.addEventListener('click', toggleSummaryScope);
+
+      const pageJumpEl = document.getElementById('activePageNumber');
+      if (pageJumpEl) {
+        pageJumpEl.addEventListener('focus', () => {
+          setTimeout(() => {
+            try { pageJumpEl.select(); } catch (_) {}
+          }, 0);
+        });
+        pageJumpEl.addEventListener('input', () => {
+          const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+          if (!digits) return;
+          const num = parseInt(digits, 10);
+          if (num >= 1 && num <= TOTAL_PAGES) {
+            // If user typed 2 digits or exact 1..30 (e.g., 1, 4, 12, 30), jump immediately
+            if (digits.length >= 2 || num > 3) {
+              jumpToPageNumber(num);
+            } else {
+              // For single digit 1, 2, 3: jump after brief pause so user can also type 10..30 if desired
+              clearTimeout(pageJumpEl._jumpTimer);
+              pageJumpEl._jumpTimer = setTimeout(() => {
+                const currentDigits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+                if (currentDigits) jumpToPageNumber(currentDigits);
+              }, 320);
+            }
+          }
+        });
+        pageJumpEl.addEventListener('change', () => {
+          clearTimeout(pageJumpEl._jumpTimer);
+          const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+          if (digits) {
+            jumpToPageNumber(digits);
+          } else {
+            pageJumpEl.value = String(currentPage + 1);
+          }
+        });
+        pageJumpEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            clearTimeout(pageJumpEl._jumpTimer);
+            const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+            if (digits) jumpToPageNumber(digits);
+            pageJumpEl.blur();
+          }
+        });
+      }
+
+      loadSoundPref();
+      loadFromStorage();
+      renderUpdateNoticeIfActive();
+      updatePageChrome();
+      computeLiveAmount();
+      renderRuledRows();
+      updateTotals();
+      registerInlineServiceWorker();
+    })();
+  </script>
+  <!-- Single Row Edit / Delete Modal with PIN & Tamper Audit Protection -->
+  <div
+    id="rowActionModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rowActionTitle"
+  >
+    <div class="bg-[#fffdf9] border border-[#d6c6ac] rounded-2xl max-w-xs w-full p-4 shadow-xl text-center">
+      <h2 id="rowActionTitle" class="text-sm font-bold text-[#1f1b16]">
+        داخلا تبديل يا ختم ڪريو
+      </h2>
+      <p id="rowActionSummary" class="text-xs text-[#6e6253] mt-1 leading-relaxed"></p>
+      <p id="rowAuditNote" class="text-[10.5px] text-[#1b4332] bg-[#f7f3eb] border border-[#e3d8c5] rounded-lg px-2 py-1 mt-1.5 leading-relaxed hidden"></p>
+
+      <div class="grid grid-cols-2 gap-2 mt-3 text-right" dir="rtl">
+        <div>
+          <label for="editMilkInput" class="block text-[10px] font-semibold text-[#6e6253] mb-0.5">کير</label>
+          <input
+            id="editMilkInput"
+            type="number"
+            step="any"
+            min="0"
+            class="num-font w-full h-9 rounded-lg border border-[#cfc0a7] bg-white px-2 text-xs font-bold text-[#1f1b16]"
+          />
+        </div>
+        <div>
+          <label for="editRateInput" class="block text-[10px] font-semibold text-[#6e6253] mb-0.5">ريٽ</label>
+          <input
+            id="editRateInput"
+            type="number"
+            step="any"
+            min="0"
+            class="num-font w-full h-9 rounded-lg border border-[#cfc0a7] bg-white px-2 text-xs font-bold text-[#1f1b16]"
+          />
+        </div>
+      </div>
+
+      <div id="editPinWrap" class="mt-2.5 text-right" dir="rtl">
+        <label for="editActionPinInput" class="block text-[10px] font-semibold text-[#6e6253] mb-0.5">
+          تبديلي يا ختم ڪرڻ لاءِ PIN لکو (جيڪڏهن PIN سيٽ ٿيل آهي)
+        </label>
+        <input
+          id="editActionPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="8"
+          placeholder="PIN"
+          class="num-font w-full h-9 rounded-lg border border-[#cfc0a7] bg-white px-2 text-xs font-bold tracking-widest text-[#1f1b16]"
+        />
+        <p id="rowActionError" class="text-[10.5px] text-red-600 font-semibold mt-1 min-h-[15px]"></p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 mt-3">
+        <button
+          id="cancelRowActionBtn"
+          type="button"
+          class="py-2 px-2 rounded-xl border border-[#d6c6ac] bg-[#f7f3eb] hover:bg-[#efe8da] text-[11px] font-semibold text-[#1f1b16] cursor-pointer"
+        >
+          منسوخ
+        </button>
+        <button
+          id="deleteSingleRowBtn"
+          type="button"
+          class="py-2 px-2 rounded-xl bg-red-600 hover:bg-red-700 text-[11px] font-semibold text-white cursor-pointer"
+        >
+          ختم ڪريو
+        </button>
+        <button
+          id="saveSingleRowBtn"
+          type="button"
+          class="py-2 px-2 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-[11px] font-semibold text-white cursor-pointer"
+        >
+          محفوظ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore JSON Modal -->
+  <div
+    id="backupModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="backupModalTitle"
+  >
+    <div class="bg-[#fffdf9] border border-[#d6c6ac] rounded-2xl max-w-xs w-full p-4 shadow-xl text-center">
+      <h2 id="backupModalTitle" class="text-sm font-bold text-[#1f1b16]">
+        30 صفحن جو بئڪ اپ ۽ بحالي
+      </h2>
+      <p class="text-xs text-[#6e6253] mt-1.5 leading-relaxed">
+        پنهنجي سڀني صفحن جو بئڪ اپ فائل ڊائون لوڊ ڪريو يا اڳوڻو بئڪ اپ بحال ڪريو.
+      </p>
+
+      <button
+        id="downloadBackupBtn"
+        type="button"
+        class="mt-3 w-full py-2 px-3 rounded-xl bg-[#1b4332] hover:bg-[#2d6a4f] text-xs font-semibold text-[#fdf8ee] cursor-pointer"
+      >
+        بئڪ اپ فائل ڊائون لوڊ ڪريو
+      </button>
+
+      <label
+        for="restoreBackupInput"
+        class="mt-2 w-full py-2 px-3 rounded-xl border border-[#cfc0a7] bg-[#f7f3eb] hover:bg-[#efe8da] text-xs font-semibold text-[#1f1b16] cursor-pointer block"
+      >
+        بئڪ اپ فائل مان بحال ڪريو
+      </label>
+      <input
+        id="restoreBackupInput"
+        type="file"
+        accept=".json,application/json"
+        class="hidden"
+      />
+
+      <p id="backupStatusText" class="text-[11px] text-[#15803d] font-semibold mt-2 min-h-[16px]"></p>
+
+      <button
+        id="closeBackupModalBtn"
+        type="button"
+        class="mt-2 w-full py-1.5 px-3 rounded-xl border border-[#d6c6ac] bg-white hover:bg-[#f7f3eb] text-xs font-semibold text-[#3a2f23] cursor-pointer"
+      >
+        بند ڪريو
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const AUDIT_LOG_KEY = 'sindhi_dairy_ledger_audit_log_v1';
+      const PIN_KEY = 'sindhi_dairy_payer_pin_default_v1';
+      const PAGES_KEY = 'sindhi_dairy_ledger_30pages_v1';
+      const CURRENT_PAGE_KEY = 'sindhi_dairy_ledger_current_page_v1';
+
+      const openBackupBtn = document.getElementById('openBackupBtn');
+      const backupModal = document.getElementById('backupModal');
+      const downloadBackupBtn = document.getElementById('downloadBackupBtn');
+      const restoreBackupInput = document.getElementById('restoreBackupInput');
+      const backupStatusText = document.getElementById('backupStatusText');
+      const closeBackupModalBtn = document.getElementById('closeBackupModalBtn');
+
+      const rowActionModal = document.getElementById('rowActionModal');
+      const rowActionTitle = document.getElementById('rowActionTitle');
+      const rowActionSummary = document.getElementById('rowActionSummary');
+      const rowAuditNote = document.getElementById('rowAuditNote');
+      const editMilkInput = document.getElementById('editMilkInput');
+      const editRateInput = document.getElementById('editRateInput');
+      const editActionPinInput = document.getElementById('editActionPinInput');
+      const rowActionError = document.getElementById('rowActionError');
+      const cancelRowActionBtn = document.getElementById('cancelRowActionBtn');
+      const deleteSingleRowBtn = document.getElementById('deleteSingleRowBtn');
+      const saveSingleRowBtn = document.getElementById('saveSingleRowBtn');
+
+      let activeEditRowIdx = null;
+
+      function appendAuditRecord(record) {
+        try {
+          const existing = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]');
+          const list = Array.isArray(existing) ? existing : [];
+          list.unshift({
+            ...record,
+            at: new Date().toISOString()
+          });
+          localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(list.slice(0, 300)));
+        } catch (_) {}
+      }
+
+      function getEntryAuditTrail(entryId) {
+        if (!entryId) return [];
+        try {
+          const existing = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]');
+          if (!Array.isArray(existing)) return [];
+          return existing.filter((r) => r && r.entryId === entryId);
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function openRowAction(rowIdx) {
+        const pageIdx = Math.max(0, Math.min(29, parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0));
+        const allPages = JSON.parse(localStorage.getItem(PAGES_KEY) || '[]');
+        const pageEntries = Array.isArray(allPages[pageIdx]) ? allPages[pageIdx] : [];
+        const entry = pageEntries[rowIdx];
+        if (!entry) return;
+
+        rowActionError.textContent = '';
+        editActionPinInput.value = '';
+
+        // If entry is already verified/checked, lock editing/deletion so nobody can quietly alter confirmed milk/amount
+        if (entry.checked === true) {
+          activeEditRowIdx = null;
+          rowActionTitle.textContent = 'تصديق ٿيل داخلا محفوظ (لاک) آهي';
+          rowActionSummary.textContent = `صفحو ${pageIdx + 1}، تاريخ: ${entry.date} — کير: ${entry.milk}، رقم: ${entry.amount}`;
+          rowAuditNote.textContent =
+            'هي داخلا تصديق ٿيل آهي؛ ڪنهن به لڪيل تبديلي کان بچائڻ لاءِ سڌو ايڊٽ بند آهي. تبديلي کان اڳ پهرين PIN سان چيڪ هٽايو.';
+          rowAuditNote.classList.remove('hidden');
+          editMilkInput.value = String(entry.milk || 0);
+          editRateInput.value = String(entry.rate || 0);
+          editMilkInput.disabled = true;
+          editRateInput.disabled = true;
+          deleteSingleRowBtn.classList.add('hidden');
+          saveSingleRowBtn.classList.add('hidden');
+          rowActionModal.classList.remove('hidden');
+          rowActionModal.classList.add('flex');
+          return;
+        }
+
+        activeEditRowIdx = rowIdx;
+        editMilkInput.disabled = false;
+        editRateInput.disabled = false;
+        deleteSingleRowBtn.classList.remove('hidden');
+        saveSingleRowBtn.classList.remove('hidden');
+
+        editMilkInput.value = String(entry.milk || 0);
+        editRateInput.value = String(entry.rate || 0);
+        rowActionTitle.textContent = 'داخلا تبديل يا ختم ڪريو';
+        rowActionSummary.textContent = `صفحو ${pageIdx + 1} — تاريخ: ${entry.date} (رقم: ${entry.amount})`;
+
+        const trail = getEntryAuditTrail(entry.id).filter((r) => r.type === 'edit');
+        if (trail.length > 0) {
+          const lastEdit = trail[0];
+          rowAuditNote.textContent = `اڳوڻي تبديلي رڪارڊ: کير ${lastEdit.oldMilk} → ${lastEdit.newMilk}، رقم ${lastEdit.oldAmount} → ${lastEdit.newAmount}`;
+          rowAuditNote.classList.remove('hidden');
+        } else {
+          rowAuditNote.classList.add('hidden');
+          rowAuditNote.textContent = '';
+        }
+
+        rowActionModal.classList.remove('hidden');
+        rowActionModal.classList.add('flex');
+      }
+
+      function closeRowAction() {
+        rowActionModal.classList.add('hidden');
+        rowActionModal.classList.remove('flex');
+        activeEditRowIdx = null;
+        rowActionError.textContent = '';
+        editActionPinInput.value = '';
+      }
+
+      function mutateCurrentRow(mode) {
+        if (activeEditRowIdx === null) return;
+        const savedPin = localStorage.getItem(PIN_KEY) || '';
+        const enteredPin = (editActionPinInput.value || '').trim();
+        if (savedPin && enteredPin !== savedPin) {
+          rowActionError.textContent = 'تبديلي يا ختم ڪرڻ لاءِ صحيح PIN ضروري آهي!';
+          return;
+        }
+
+        const pageIdx = Math.max(0, Math.min(29, parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0));
+        const allPages = Array.from({ length: 30 }, (_, i) => {
+          try {
+            const raw = JSON.parse(localStorage.getItem(PAGES_KEY) || '[]');
+            return Array.isArray(raw[i]) ? raw[i] : [];
+          } catch (_) {
+            return [];
+          }
+        });
+
+        const list = allPages[pageIdx];
+        if (!list || !list[activeEditRowIdx]) return;
+        const target = list[activeEditRowIdx];
+        if (target.checked === true) {
+          rowActionError.textContent = 'تصديق ٿيل داخلا تبديل نٿي ٿي سگهي.';
+          return;
+        }
+
+        if (mode === 'delete') {
+          appendAuditRecord({
+            type: 'delete',
+            entryId: target.id || '',
+            page: pageIdx + 1,
+            date: target.date,
+            oldMilk: target.milk,
+            oldRate: target.rate,
+            oldAmount: target.amount
+          });
+          list.splice(activeEditRowIdx, 1);
+        } else if (mode === 'save') {
+          const m = parseFloat(editMilkInput.value);
+          const r = parseFloat(editRateInput.value);
+          if (!Number.isFinite(m) || m <= 0 || !Number.isFinite(r) || r <= 0) {
+            rowActionError.textContent = 'مھرباني ڪري کير ۽ ريٽ جا صحيح انگ لکو.';
+            return;
+          }
+          const nextAmount = m * r;
+          appendAuditRecord({
+            type: 'edit',
+            entryId: target.id || '',
+            page: pageIdx + 1,
+            date: target.date,
+            oldMilk: target.milk,
+            newMilk: m,
+            oldRate: target.rate,
+            newRate: r,
+            oldAmount: target.amount,
+            newAmount: nextAmount
+          });
+          target.milk = m;
+          target.rate = r;
+          target.amount = nextAmount;
+          target.editedAt = new Date().toISOString();
+        }
+
+        allPages[pageIdx] = list;
+        localStorage.setItem(PAGES_KEY, JSON.stringify(allPages));
+        closeRowAction();
+        window.location.reload();
+      }
+
+      document.getElementById('ruledRowsContainer').addEventListener('click', (e) => {
+        if (e.target.closest('button.check-btn')) return;
+        const rowEl = e.target.closest('.ledger-grid');
+        if (!rowEl) return;
+        const rows = Array.from(document.getElementById('ruledRowsContainer').children);
+        const idx = rows.indexOf(rowEl);
+        if (idx >= 0) {
+          const pageIdx = Math.max(0, Math.min(29, parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0));
+          const allPages = JSON.parse(localStorage.getItem(PAGES_KEY) || '[]');
+          if (Array.isArray(allPages[pageIdx]) && allPages[pageIdx][idx]) {
+            openRowAction(idx);
+          }
+        }
       });
-    }
 
-    renderPageSelect();
-    renderPage(1);
-    updateOnlineStatus();
-    checkPinLock();
+      if (cancelRowActionBtn) cancelRowActionBtn.addEventListener('click', closeRowAction);
+      if (deleteSingleRowBtn) deleteSingleRowBtn.addEventListener('click', () => mutateCurrentRow('delete'));
+      if (saveSingleRowBtn) saveSingleRowBtn.addEventListener('click', () => mutateCurrentRow('save'));
+      if (rowActionModal) {
+        rowActionModal.addEventListener('click', (e) => {
+          if (e.target === rowActionModal) closeRowAction();
+        });
+      }
+
+      if (openBackupBtn && backupModal) {
+        openBackupBtn.addEventListener('click', () => {
+          backupStatusText.textContent = '';
+          backupModal.classList.remove('hidden');
+          backupModal.classList.add('flex');
+        });
+      }
+
+      if (closeBackupModalBtn && backupModal) {
+        closeBackupModalBtn.addEventListener('click', () => {
+          backupModal.classList.add('hidden');
+          backupModal.classList.remove('flex');
+        });
+        backupModal.addEventListener('click', (e) => {
+          if (e.target === backupModal) {
+            backupModal.classList.add('hidden');
+            backupModal.classList.remove('flex');
+          }
+        });
+      }
+
+      if (downloadBackupBtn) {
+        downloadBackupBtn.addEventListener('click', () => {
+          const payload = {
+            app: 'کير کاتو',
+            version: 15,
+            exportedAt: new Date().toISOString(),
+            pages: JSON.parse(localStorage.getItem(PAGES_KEY) || '[]'),
+            auditLog: JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]'),
+            currentPage: parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `kheer-khato-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          backupStatusText.textContent = 'بئڪ اپ فائل (رڪارڊ سميت) ڊائون لوڊ ٿي وئي.';
+        });
+      }
+
+      if (restoreBackupInput) {
+        restoreBackupInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (!Array.isArray(parsed.pages)) {
+                backupStatusText.textContent = 'غلط بئڪ اپ فائل.';
+                return;
+              }
+              const normalized = Array.from({ length: 30 }, (_, i) =>
+                Array.isArray(parsed.pages[i]) ? parsed.pages[i].slice(0, 10) : []
+              );
+              localStorage.setItem(PAGES_KEY, JSON.stringify(normalized));
+              if (Array.isArray(parsed.auditLog)) {
+                localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(parsed.auditLog.slice(0, 300)));
+              }
+              localStorage.setItem(CURRENT_PAGE_KEY, '0');
+              backupStatusText.textContent = 'بئڪ اپ بحال ٿي ويو! لوڊ ٿي رهيو آهي...';
+              setTimeout(() => window.location.reload(), 350);
+            } catch (_) {
+              backupStatusText.textContent = 'فائل پڙهڻ ۾ مسئلو آيو.';
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
