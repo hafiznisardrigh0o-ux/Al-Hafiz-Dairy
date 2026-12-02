@@ -1,7 +1,7 @@
 {
   "name": "Al-Hafiz-Dairy Ledger",
   "short_name": "Al-Hafiz-Dairy",
-  "description": "30-page Sindhi Dairy Ledger PWA with PIN verification, backup/restore, and offline support.",
+  "description": "30-page Sindhi Dairy Ledger PWA with Firebase config, PIN verification, backup/restore, and offline support.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

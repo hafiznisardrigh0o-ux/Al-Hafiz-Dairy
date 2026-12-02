@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#1b5e20" />
-  <meta name="description" content="Al-Hafiz-Dairy - 30-page Sindhi Dairy Ledger PWA with PIN verification, backup/restore, and offline support." />
+  <meta name="description" content="Al-Hafiz-Dairy - 30-page Sindhi Dairy Ledger PWA with Firebase Remote Config, PIN verification, backup/restore, and offline support." />
   <title>الحافظ ڊيري | Al-Hafiz-Dairy Ledger</title>
 
   <!-- Google Tag Manager -->
@@ -73,6 +73,16 @@
       font-size: 0.75rem;
       white-space: nowrap;
     }
+    .notice-banner {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #5d4037;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      display: none;
+    }
     .container { max-width: 900px; margin: 14px auto; padding: 0 12px; }
     .card {
       background: var(--card);
@@ -130,7 +140,6 @@
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-danger { background: var(--danger); color: #fff; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .summary-box {
       display: flex;
@@ -189,13 +198,15 @@
     <div class="header-top">
       <div>
         <div class="brand-title">الحافظ ڊيري — Al-Hafiz-Dairy</div>
-        <div class="brand-sub">30-Page Sindhi Dairy Ledger • Offline Ready</div>
+        <div class="brand-sub">30-Page Sindhi Dairy Ledger • Firebase &amp; Offline Ready</div>
       </div>
-      <div class="status-pill" id="netStatus">Online / Ready</div>
+      <div class="status-pill" id="netStatus">Online • Ready</div>
     </div>
   </header>
 
   <main class="container">
+    <div class="notice-banner" id="remoteNoticeBanner"></div>
+
     <div class="card">
       <div class="page-badge" id="pageIndicator">صفحو 1 / 30 — Page 1 of 30</div>
       <div class="grid-2">
@@ -266,6 +277,18 @@
   </nav>
 
   <script>
+    // Firebase Configuration for Al-Hafiz-Dairy
+    const firebaseConfig = {
+      apiKey: "AIzaSyAo8vCPZ072QhZG-p_1pDqNErFpuKy9iZE",
+      authDomain: "al-hafiz-dairy.firebaseapp.com",
+      projectId: "al-hafiz-dairy",
+      storageBucket: "al-hafiz-dairy.firebasestorage.app",
+      messagingSenderId: "713707987360",
+      appId: "1:713707987360:web:820daaeb3e5fde66f8c4c5",
+      measurementId: "G-PV46DVMHG6"
+    };
+    window.AL_HAFIZ_FIREBASE_CONFIG = firebaseConfig;
+
     const TOTAL_PAGES = 30;
     const STORAGE_KEY = "al_hafiz_dairy_ledger_v1";
     const PIN_KEY = "al_hafiz_dairy_pin_v1";
@@ -480,7 +503,7 @@
 
     function updateOnlineStatus() {
       const el = document.getElementById("netStatus");
-      el.textContent = navigator.onLine ? "Online • GA4 Active" : "Offline Mode";
+      el.textContent = navigator.onLine ? "Online • Firebase Ready" : "Offline Mode";
     }
 
     document.getElementById("pageSelect").addEventListener("change", (e) => {
