@@ -2,8 +2,8 @@
 <html lang="sd" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کير کاتو — سنڌي ڊيري کاتو</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Al Hafiz Dairy — کير کاتو</title>
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -41,6 +41,57 @@
       --accent-green: #16a34a;
       --accent-green-dark: #15803d;
       --accent-red: #dc2626;
+      --app-max-w: 384px;
+      --cell-font-size: 10.5px;
+      --date-font-size: 8px;
+      --row-input-h: 24px;
+      --header-font-size: 10.5px;
+      --summary-label-size: 11px;
+      --summary-value-size: 15px;
+      --pill-font-size: 10px;
+      --pill-h: 26px;
+    }
+
+    @media (max-width: 375px), (max-height: 680px) {
+      :root {
+        --app-max-w: 368px;
+        --cell-font-size: 10px;
+        --date-font-size: 7.2px;
+        --row-input-h: 22px;
+        --header-font-size: 9.8px;
+        --summary-label-size: 10.5px;
+        --summary-value-size: 14px;
+        --pill-font-size: 9.5px;
+        --pill-h: 24px;
+      }
+    }
+
+    @media (min-width: 412px) and (min-height: 760px) {
+      :root {
+        --app-max-w: min(500px, calc(100vw - 12px));
+        --cell-font-size: clamp(11.5px, 3vw, 14px);
+        --date-font-size: clamp(8.8px, 2.25vw, 11px);
+        --row-input-h: clamp(26px, 3.4vh, 34px);
+        --header-font-size: clamp(11px, 2.8vw, 13.5px);
+        --summary-label-size: clamp(12px, 3vw, 14px);
+        --summary-value-size: clamp(16.5px, 4.2vw, 20px);
+        --pill-font-size: clamp(10.5px, 2.6vw, 12.5px);
+        --pill-h: clamp(28px, 3.6vh, 34px);
+      }
+    }
+
+    @media (min-width: 428px) and (min-height: 880px) {
+      :root {
+        --app-max-w: min(540px, calc(100vw - 14px));
+        --cell-font-size: clamp(12.5px, 3.1vw, 15px);
+        --date-font-size: clamp(9.5px, 2.3vw, 11.5px);
+        --row-input-h: clamp(28px, 3.5vh, 36px);
+        --header-font-size: clamp(11.5px, 2.9vw, 14px);
+        --summary-label-size: clamp(12.5px, 3.1vw, 14.5px);
+        --summary-value-size: clamp(18px, 4.4vw, 22px);
+        --pill-font-size: clamp(11px, 2.7vw, 13px);
+        --pill-h: clamp(30px, 3.7vh, 36px);
+      }
     }
 
     * {
@@ -103,7 +154,7 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      padding: 4px 0;
+      padding: clamp(3px, 0.5vh, 6px) 0;
       white-space: nowrap;
     }
 
@@ -112,7 +163,7 @@
       align-items: center;
       gap: 8px;
       padding: 0 16px;
-      font-size: 0.78rem;
+      font-size: clamp(0.75rem, 2vw, 0.9rem);
       line-height: 1.35;
       letter-spacing: 0.01em;
     }
@@ -128,12 +179,20 @@
 
     .vertical-app-shell {
       width: 100%;
-      max-width: 376px;
+      max-width: var(--app-max-w);
       margin-left: auto;
       margin-right: auto;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
     }
 
-    /* Small Pocket Bookri (چھوٹی بکڑی) Stage with 3D Perspective & Spine Crease */
+    .bismillah-bar {
+      min-height: clamp(32px, 4.2vh, 42px);
+    }
+
+    .bismillah-text {
+      font-size: clamp(13px, 3.4vw, 16px);
+    }
+
     .notebook-stage {
       position: relative;
       perspective: 1500px;
@@ -144,7 +203,6 @@
         inset 0 0 0 1px #cbb896;
     }
 
-    /* Stacked paper pages + right binding spine crease like a real small pocket bookri */
     .notebook-stage::before {
       content: '';
       position: absolute;
@@ -158,7 +216,6 @@
         inset 10px 0 2px -4px rgba(255, 255, 255, 0.65);
     }
 
-    /* Subtle vertical bookri stitching/binding line on the right edge */
     .notebook-stage::after {
       content: '';
       position: absolute;
@@ -189,7 +246,6 @@
       backface-visibility: hidden;
     }
 
-    /* Realistic Turning Leaf Overlay (simulates physical paper curl + crease shadow) */
     .page-flip-leaf {
       position: absolute;
       inset: 0;
@@ -225,7 +281,6 @@
       );
     }
 
-    /* Forward flip: turning current page over to the right spine to reveal next page */
     @keyframes realPageFlipNext {
       0% {
         opacity: 1;
@@ -249,7 +304,6 @@
       }
     }
 
-    /* Backward flip: turning previous page back from the right spine */
     @keyframes realPageFlipPrev {
       0% {
         opacity: 0.2;
@@ -301,12 +355,16 @@
       width: 100%;
       direction: rtl;
       grid-template-columns:
-        minmax(0, 1.14fr)
-        minmax(0, 0.95fr)
-        minmax(0, 0.95fr)
-        minmax(0, 1.20fr)
-        minmax(0, 0.78fr);
+        minmax(0, 1.22fr)
+        minmax(0, 0.94fr)
+        minmax(0, 0.94fr)
+        minmax(0, 1.18fr)
+        minmax(0, 0.74fr);
       align-items: stretch;
+    }
+
+    .ledger-header-row {
+      font-size: var(--header-font-size);
     }
 
     .ledger-cell {
@@ -314,7 +372,7 @@
       align-items: center;
       justify-content: center;
       min-width: 0;
-      padding: 2px 1px;
+      padding: 2px 2px;
       border-left: 1px solid var(--border-ruled);
       text-align: center;
       overflow: visible;
@@ -329,12 +387,12 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      max-width: 68px;
-      height: 24px;
+      max-width: clamp(68px, 21vw, 98px);
+      height: var(--row-input-h);
       background-color: #ffffff;
       border: 1px solid var(--border-strong);
       border-radius: 6px;
-      padding: 0 1px;
+      padding: 0 2px;
       position: relative;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
@@ -351,16 +409,16 @@
       background: transparent;
       color: var(--ink-primary);
       text-align: center;
-      font-size: 7.2px;
+      font-size: var(--date-font-size);
       font-weight: 600;
       padding: 0;
       line-height: 1;
-      letter-spacing: -0.06em;
+      letter-spacing: -0.04em;
     }
 
     .date-seg.year-seg {
       flex: 1.75;
-      min-width: 21px;
+      min-width: clamp(21px, 5.5vw, 32px);
     }
 
     .date-seg:focus {
@@ -370,7 +428,7 @@
     }
 
     .date-slash {
-      font-size: 7px;
+      font-size: var(--date-font-size);
       color: #8c7b67;
       padding: 0;
       user-select: none;
@@ -380,12 +438,13 @@
     .cell-input {
       width: 100%;
       min-width: 0;
-      height: 24px;
+      max-width: 96px;
+      height: var(--row-input-h);
       background-color: #ffffff;
       border: 1px solid var(--border-strong);
       border-radius: 6px;
-      padding: 1px 2px;
-      font-size: 10.5px;
+      padding: 1px 3px;
+      font-size: var(--cell-font-size);
       font-weight: 600;
       color: var(--ink-primary);
       text-align: center;
@@ -398,9 +457,17 @@
       box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.15);
     }
 
+    .row-date-text {
+      font-size: clamp(8.8px, 2.3vw, 11.5px);
+    }
+
+    .row-num-text {
+      font-size: var(--cell-font-size);
+    }
+
     .check-btn {
-      width: 20px;
-      height: 20px;
+      width: clamp(20px, 5vw, 25px);
+      height: clamp(20px, 5vw, 25px);
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
@@ -421,48 +488,30 @@
     }
 
     .check-btn.is-submit {
-      border-color: var(--accent-green-dark);
-      background-color: #ecfdf5;
-      color: var(--accent-green-dark);
+      width: clamp(22px, 5.5vw, 28px);
+      height: clamp(22px, 5.5vw, 28px);
+      border-color: #15803d;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(22, 163, 74, 0.28);
     }
 
     .check-btn.is-submit:hover {
-      background-color: var(--accent-green);
-      border-color: var(--accent-green);
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      border-color: #14532d;
       color: #ffffff;
+      box-shadow: 0 3px 7px rgba(22, 163, 74, 0.36);
     }
 
-    .page-nav-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 1px solid #d6c6ac;
-      background-color: #f7f3eb;
-      color: #1b4332;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      flex-shrink: 0;
-    }
-
-    .page-nav-btn:hover:not(:disabled) {
-      background-color: #1b4332;
-      border-color: #1b4332;
-      color: #fdf8ee;
-    }
-
-    .page-nav-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+    .check-btn.is-submit:active {
+      transform: scale(0.92);
     }
 
     .action-pill-btn {
-      height: 26px;
-      padding: 0 8px;
+      height: var(--pill-h);
+      padding: 0 clamp(7px, 2vw, 11px);
       border-radius: 9px;
-      font-size: 10px;
+      font-size: var(--pill-font-size);
       font-weight: 700;
       line-height: 1;
       display: inline-flex;
@@ -484,26 +533,6 @@
       transform: scale(0.96);
     }
 
-    .check-btn.is-submit {
-      width: 22px;
-      height: 22px;
-      border-color: #15803d;
-      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
-      color: #ffffff;
-      box-shadow: 0 2px 5px rgba(22, 163, 74, 0.28);
-    }
-
-    .check-btn.is-submit:hover {
-      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
-      border-color: #14532d;
-      color: #ffffff;
-      box-shadow: 0 3px 7px rgba(22, 163, 74, 0.36);
-    }
-
-    .check-btn.is-submit:active {
-      transform: scale(0.92);
-    }
-
     @keyframes entryPop {
       0% {
         background-color: #dcfce7;
@@ -519,11 +548,15 @@
       animation: entryPop 0.65s ease-out;
     }
 
-
     .status-scroll-box {
       overflow: hidden;
       position: relative;
       width: 100%;
+      min-height: clamp(18px, 2.5vh, 24px);
+    }
+
+    .status-msg-text {
+      font-size: clamp(10.5px, 2.6vw, 12.5px);
     }
 
     .status-scroll-track {
@@ -544,13 +577,13 @@
     }
 
     .page-jump-input {
-      width: 34px;
-      height: 22px;
+      width: clamp(34px, 9vw, 44px);
+      height: clamp(22px, 3vh, 28px);
       border-radius: 8px;
       border: 1px solid #cbb896;
       background-color: #f7f3eb;
       color: #1b4332;
-      font-size: 11px;
+      font-size: clamp(11px, 2.8vw, 13px);
       font-weight: 700;
       padding: 0 2px;
       line-height: 1;
@@ -564,31 +597,36 @@
       box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
     }
 
-    /* Push summary cards cleanly upward so full button and "کل رقم" are completely visible above any bottom logo/badge */
+    .prev-page-btn {
+      min-width: clamp(28px, 7.5vw, 38px);
+      height: clamp(22px, 3vh, 28px);
+      font-size: clamp(10.5px, 2.6vw, 12.5px);
+    }
+
     .summary-bar {
       position: relative;
       z-index: 35;
       margin-top: 0px;
-      margin-bottom: 58px;
-      transform: translateY(-8px);
+      margin-bottom: clamp(24px, 4.5vh, 52px);
+      transform: translateY(-4px);
     }
 
     .summary-card-btn {
-      min-height: 44px;
-      padding: 6px 8px;
+      min-height: clamp(44px, 6vh, 58px);
+      padding: clamp(5px, 0.9vh, 9px) 8px;
       border-radius: 12px;
       overflow: visible;
     }
 
     .summary-card-label {
-      font-size: 11px;
+      font-size: var(--summary-label-size);
       line-height: 1.35;
       white-space: nowrap;
       overflow: visible;
     }
 
     .summary-card-value {
-      font-size: 15px;
+      font-size: var(--summary-value-size);
       line-height: 1.3;
       margin-top: 2px;
       overflow: visible;
@@ -598,14 +636,13 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#1b4332" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="کير کاتو" />
+  <meta name="apple-mobile-web-app-title" content="Al Hafiz Dairy" />
 </head>
 <body class="h-dvh max-h-dvh overflow-hidden flex flex-col bg-[#f7f3eb] text-[#1f1b16]">
   <!-- Google Tag Manager (noscript) -->
@@ -630,9 +667,9 @@
     </div>
   </header>
 
-  <main class="vertical-app-shell flex-1 min-h-0 px-2.5 pt-1.5 pb-1 flex flex-col justify-between gap-1">
-    <!-- Top Bismillah Bar: Editable Active Page on Right, Total Pages on Left -->
-    <div class="bg-[#fffdf9] border border-[#dfd2bc] rounded-xl px-2 py-1 shadow-sm flex items-center justify-between gap-1.5 shrink-0">
+  <main class="vertical-app-shell flex-1 min-h-0 px-2.5 pt-1.5 pb-1 flex flex-col justify-between gap-1.5">
+    <!-- Top Bismillah Bar -->
+    <div class="bismillah-bar bg-[#fffdf9] border border-[#dfd2bc] rounded-xl px-2 py-1 shadow-sm flex items-center justify-between gap-1.5 shrink-0">
       <div class="flex items-center shrink-0" dir="ltr">
         <input
           id="activePageNumber"
@@ -647,7 +684,7 @@
       </div>
 
       <div class="flex items-center justify-center flex-1 min-w-0">
-        <p class="w-full text-[13px] font-bold text-[#1b4332] leading-tight text-center truncate">
+        <p class="bismillah-text w-full font-bold text-[#1b4332] leading-tight text-center truncate">
           بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
         </p>
       </div>
@@ -657,13 +694,13 @@
         type="button"
         title="پويون صفحو پلٽيو (ڪل 30 صفحا)"
         aria-label="پويون صفحو"
-        class="num-font min-w-[28px] h-[22px] px-1.5 rounded-lg bg-[#f7f3eb] hover:bg-[#efe8da] border border-[#d6c6ac] text-[10.5px] font-bold text-[#6e6253] inline-flex items-center justify-center cursor-pointer transition shrink-0"
+        class="prev-page-btn num-font px-1.5 rounded-lg bg-[#f7f3eb] hover:bg-[#efe8da] border border-[#d6c6ac] font-bold text-[#6e6253] inline-flex items-center justify-center cursor-pointer transition shrink-0"
       >
         <span id="totalPagesNumber">30</span>
       </button>
     </div>
 
-    <!-- 30-Page Notebook Section with Realistic Page-Flip -->
+    <!-- 30-Page Notebook Section -->
     <section
       id="notebookStage"
       aria-label="کير کاتي جو 30 صفحن وارو رجسٽر"
@@ -672,7 +709,7 @@
       <div id="pageFlipLeaf" class="page-flip-leaf" aria-hidden="true"></div>
 
       <div id="notebookSheet" class="notebook-sheet flex-1 min-h-0">
-        <div class="ledger-grid bg-gradient-to-b from-[#f3ecdc] to-[#e7dcc4] border-b border-[#cbb896] text-[10px] font-extrabold text-[#1b4332] whitespace-nowrap overflow-visible shrink-0">
+        <div class="ledger-grid ledger-header-row bg-gradient-to-b from-[#f3ecdc] to-[#e7dcc4] border-b border-[#cbb896] font-extrabold text-[#1b4332] whitespace-nowrap overflow-visible shrink-0">
           <div class="ledger-cell py-1.5">تاريخ</div>
           <div class="ledger-cell py-1.5">کير</div>
           <div class="ledger-cell py-1.5">ريٽ</div>
@@ -686,13 +723,13 @@
           autocomplete="off"
         >
           <div class="ledger-cell py-1">
-            <div class="date-box" dir="ltr">
+            <div class="date-box" dir="ltr" title="اڄوڪي تاريخ پاڻمرادو سيٽ ٿئي ٿي (ڊبل ٽيپ سان اڄ جي تاريخ تي واپس)">
               <input
                 id="dayInput"
                 type="number"
                 min="1"
                 max="31"
-                value="24"
+                value="7"
                 aria-label="ڏينهن"
                 class="date-seg num-font"
               />
@@ -702,7 +739,7 @@
                 type="number"
                 min="1"
                 max="12"
-                value="11"
+                value="12"
                 aria-label="مهينو"
                 class="date-seg num-font"
               />
@@ -746,7 +783,7 @@
           <div class="ledger-cell py-1">
             <span
               id="liveAmountDisplay"
-              class="num-font text-[10px] font-bold text-[#1b4332] truncate w-full"
+              class="row-num-text num-font font-bold text-[#1b4332] truncate w-full"
             >
               0
             </span>
@@ -760,7 +797,7 @@
               aria-label="داخل ڪريو"
               class="check-btn is-submit"
             >
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </button>
@@ -772,12 +809,10 @@
     </section>
 
     <div class="flex flex-col gap-1 px-0.5 shrink-0">
-      <!-- Full-width Flash / Status Message Strip so text is never clipped between buttons -->
-      <div id="statusStripBox" class="status-scroll-box min-h-[18px] px-2 py-0.5 rounded-lg bg-[#fffdf9]/90 border border-[#e3d8c5] flex items-center justify-center">
-        <p id="statusMessage" class="text-[10.5px] font-semibold text-[#1b4332] leading-tight text-center w-full transition-all duration-500 ease-out opacity-100 translate-y-0"></p>
+      <div id="statusStripBox" class="status-scroll-box px-2 py-0.5 rounded-lg bg-[#fffdf9]/90 border border-[#e3d8c5] flex items-center justify-center">
+        <p id="statusMessage" class="status-msg-text font-semibold text-[#1b4332] leading-tight text-center w-full transition-all duration-500 ease-out opacity-100 translate-y-0"></p>
       </div>
 
-      <!-- Action Buttons Row: PIN & Sound on right, Clear & Backup on left -->
       <div class="flex items-center justify-between gap-1">
         <div class="flex items-center gap-1 shrink-0">
           <button
@@ -863,6 +898,7 @@
     </section>
   </main>
 
+  <!-- PIN Modal -->
   <div
     id="pinModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
@@ -923,6 +959,7 @@
     </form>
   </div>
 
+  <!-- Clear Page Modal -->
   <div
     id="clearModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
@@ -930,14 +967,46 @@
     aria-modal="true"
     aria-labelledby="clearModalTitle"
   >
-    <div class="bg-[#fffdf9] border border-[#d6c6ac] rounded-2xl max-w-xs w-full p-4 shadow-xl text-center">
+    <form
+      id="clearForm"
+      class="bg-[#fffdf9] border border-[#d6c6ac] rounded-2xl max-w-xs w-full p-4 shadow-xl text-center"
+      autocomplete="off"
+    >
       <h2 id="clearModalTitle" class="text-sm font-bold text-[#1f1b16]">
         هن صفحي جون داخلائون صاف ڪرڻيون آهن؟
       </h2>
       <p id="clearModalDesc" class="text-xs text-[#6e6253] mt-1.5 leading-relaxed">
-        اهو عمل موجوده صفحي جون داخلائون صاف ڪري ڇڏيندو.
+        صفحو صاف ڪرڻ لاءِ پنهنجو PIN داخل ڪريو.
       </p>
-      <div class="grid grid-cols-2 gap-2 mt-4">
+
+      <div
+        id="verifiedProtectionBox"
+        class="hidden mt-2.5 p-2 rounded-xl bg-amber-50 border border-amber-200 text-right"
+        dir="rtl"
+      >
+        <p id="verifiedCountNotice" class="text-[11px] font-bold text-amber-900"></p>
+        <label class="mt-1.5 flex items-start gap-2 cursor-pointer text-[11px] font-semibold text-[#1f1b16] leading-snug">
+          <input
+            id="keepVerifiedCheckbox"
+            type="checkbox"
+            checked
+            class="mt-0.5 h-3.5 w-3.5 rounded border-[#cfc0a7] text-[#16a34a] focus:ring-[#16a34a]"
+          />
+          <span>تصديق ٿيل (چيڪ ٿيل) داخلائون محفوظ رکو؛ رڳو اڻ تصديق ٿيل صاف ڪريو</span>
+        </label>
+      </div>
+
+      <input
+        id="clearPinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="PIN لکو"
+        aria-label="صاف ڪرڻ لاءِ PIN"
+        class="num-font mt-3 w-full h-10 rounded-xl border border-[#cfc0a7] bg-white px-3 text-sm font-bold tracking-widest text-[#1f1b16] focus:outline-none focus:border-red-500"
+      />
+      <p id="clearPinErrorText" class="text-[11px] text-red-600 font-semibold mt-1.5 min-h-[16px]"></p>
+      <div class="grid grid-cols-2 gap-2 mt-3">
         <button
           id="cancelClearBtn"
           type="button"
@@ -947,912 +1016,16 @@
         </button>
         <button
           id="confirmClearBtn"
-          type="button"
+          type="submit"
           class="py-2 px-3 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white cursor-pointer"
         >
           ها، صاف ڪريو
         </button>
       </div>
-    </div>
+    </form>
   </div>
 
-  <script>
-    (function () {
-      'use strict';
-
-      // Firebase Config for Al-Hafiz-Dairy
-      window.AL_HAFIZ_FIREBASE_CONFIG = {
-        apiKey: "AIzaSyAo8vCPZ072QhZG-p_1pDqNErFpuKy9iZE",
-        authDomain: "al-hafiz-dairy.firebaseapp.com",
-        projectId: "al-hafiz-dairy",
-        storageBucket: "al-hafiz-dairy.firebasestorage.app",
-        messagingSenderId: "713707987360",
-        appId: "1:713707987360:web:820daaeb3e5fde66f8c4c5",
-        measurementId: "G-PV46DVMHG6"
-      };
-
-      const LEGACY_STORAGE_KEY = 'sindhi_dairy_ledger_entries_default_v1';
-      const PAGES_STORAGE_KEY = 'sindhi_dairy_ledger_30pages_v1';
-      const CURRENT_PAGE_KEY = 'sindhi_dairy_ledger_current_page_v1';
-      const PIN_STORAGE_KEY = 'sindhi_dairy_payer_pin_default_v1';
-      const TOTAL_PAGES = 30;
-      const ROWS_PER_PAGE = 10;
-
-      const notebookStage = document.getElementById('notebookStage');
-      const notebookSheet = document.getElementById('notebookSheet');
-      const pageFlipLeaf = document.getElementById('pageFlipLeaf');
-      const pageIndicatorBadge = document.getElementById('pageIndicatorBadge');
-      const prevPageBtn = document.getElementById('prevPageBtn');
-      const nextPageBtn = document.getElementById('nextPageBtn');
-
-      const ledgerForm = document.getElementById('ledgerForm');
-      const dayInput = document.getElementById('dayInput');
-      const monthInput = document.getElementById('monthInput');
-      const yearInput = document.getElementById('yearInput');
-      const milkInput = document.getElementById('milkInput');
-      const rateInput = document.getElementById('rateInput');
-      const liveAmountDisplay = document.getElementById('liveAmountDisplay');
-      const ruledRowsContainer = document.getElementById('ruledRowsContainer');
-      const totalMilkLabel = document.getElementById('totalMilkLabel');
-      const totalAmountLabel = document.getElementById('totalAmountLabel');
-      const totalMilkValue = document.getElementById('totalMilkValue');
-      const totalAmountValue = document.getElementById('totalAmountValue');
-      const statusMessage = document.getElementById('statusMessage');
-
-      const changePinBtn = document.getElementById('changePinBtn');
-      const pinModal = document.getElementById('pinModal');
-      const pinForm = document.getElementById('pinForm');
-      const pinModalTitle = document.getElementById('pinModalTitle');
-      const pinModalDesc = document.getElementById('pinModalDesc');
-      const pinInput = document.getElementById('pinInput');
-      const pinConfirmInput = document.getElementById('pinConfirmInput');
-      const pinErrorText = document.getElementById('pinErrorText');
-      const cancelPinBtn = document.getElementById('cancelPinBtn');
-
-      const openClearModalBtn = document.getElementById('openClearModalBtn');
-      const clearModal = document.getElementById('clearModal');
-      const clearModalTitle = document.getElementById('clearModalTitle');
-      const clearModalDesc = document.getElementById('clearModalDesc');
-      const cancelClearBtn = document.getElementById('cancelClearBtn');
-      const confirmClearBtn = document.getElementById('confirmClearBtn');
-
-      let pages = Array.from({ length: TOTAL_PAGES }, () => []);
-      let currentPage = 0; // 0-indexed (0..29 => صفحو 1..30)
-      let pendingRowIndex = null;
-      let pinModalMode = 'setup';
-      let isFlipping = false;
-
-      let statusHideTimer = null;
-      let statusClearTimer = null;
-      const UPDATE_RELEASE_ID = 'v34-2026-11-24';
-      const UPDATE_RELEASED_AT = new Date('2026-11-24T00:00:00+05:00').getTime();
-      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-      const UPDATE_BANNER_TEXT =
-        'تازه اپ ڊيٽ (v34): تصديق جو لفظ مڪمل ظاهر، 10 سيڪنڊ سموتھ پيغام، ۽ 7 ڏينهن جي اپ ڊيٽ خبر هاڻي ايپ ۾ شو ٿي رهي آهي.';
-
-      function isUpdateNoticeActive() {
-        if (!UPDATE_RELEASED_AT || Number.isNaN(UPDATE_RELEASED_AT)) return false;
-        return Date.now() - UPDATE_RELEASED_AT <= SEVEN_DAYS_MS;
-      }
-
-      function setStatusContent(text, isScrollingUpdate) {
-        if (!statusMessage) return;
-        if (isScrollingUpdate && text) {
-          statusMessage.classList.remove('w-full', 'text-center');
-          statusMessage.classList.add('status-scroll-track');
-          statusMessage.setAttribute('dir', 'ltr');
-          statusMessage.innerHTML =
-            '<span class="px-4 inline-block">' + text + '</span>' +
-            '<span class="px-4 inline-block" aria-hidden="true">' + text + '</span>';
-        } else {
-          statusMessage.classList.remove('status-scroll-track');
-          statusMessage.classList.add('w-full', 'text-center');
-          statusMessage.setAttribute('dir', 'rtl');
-          statusMessage.textContent = text || '';
-        }
-      }
-
-      function renderUpdateNoticeIfActive() {
-        if (!statusMessage) return false;
-        if (isUpdateNoticeActive()) {
-          statusMessage.classList.remove('opacity-0', '-translate-y-1');
-          statusMessage.classList.add('opacity-100', 'translate-y-0');
-          setStatusContent(UPDATE_BANNER_TEXT, true);
-          return true;
-        }
-        setStatusContent('', false);
-        return false;
-      }
-
-      function showStatus(msg) {
-        if (!statusMessage) return;
-        if (statusHideTimer) {
-          clearTimeout(statusHideTimer);
-          statusHideTimer = null;
-        }
-        if (statusClearTimer) {
-          clearTimeout(statusClearTimer);
-          statusClearTimer = null;
-        }
-
-        statusMessage.classList.remove('opacity-0', '-translate-y-1');
-        statusMessage.classList.add('opacity-100', 'translate-y-0');
-
-        if (msg) {
-          setStatusContent(msg, false);
-          statusHideTimer = setTimeout(() => {
-            if (statusMessage) {
-              statusMessage.classList.remove('opacity-100', 'translate-y-0');
-              statusMessage.classList.add('opacity-0', '-translate-y-1');
-            }
-            statusClearTimer = setTimeout(() => {
-              if (statusMessage) {
-                renderUpdateNoticeIfActive();
-                statusMessage.classList.remove('opacity-0', '-translate-y-1');
-                statusMessage.classList.add('opacity-100', 'translate-y-0');
-              }
-              statusClearTimer = null;
-            }, 500);
-            statusHideTimer = null;
-          }, 9500);
-        } else {
-          renderUpdateNoticeIfActive();
-        }
-      }
-
-      function formatNumber(num) {
-        if (!Number.isFinite(num) || Math.abs(num) < 1e-9) return '0';
-        const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
-        return rounded.toLocaleString('en-US', {
-          maximumFractionDigits: 2
-        });
-      }
-
-      function getSavedPin() {
-        try {
-          return localStorage.getItem(PIN_STORAGE_KEY) || '';
-        } catch (_) {
-          return '';
-        }
-      }
-
-      function setSavedPin(newPin) {
-        try {
-          localStorage.setItem(PIN_STORAGE_KEY, newPin);
-          return true;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function getFormattedDate() {
-        const d = Math.min(31, Math.max(1, parseInt(dayInput.value, 10) || 24));
-        const m = Math.min(12, Math.max(1, parseInt(monthInput.value, 10) || 11));
-        const y = Math.min(2100, Math.max(2000, parseInt(yearInput.value, 10) || 2026));
-        return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${String(y).padStart(4, '0')}`;
-      }
-
-      function computeLiveAmount() {
-        const milk = parseFloat(milkInput.value);
-        const rate = parseFloat(rateInput.value);
-        if (!Number.isFinite(milk) || !Number.isFinite(rate) || milk <= 0 || rate <= 0) {
-          liveAmountDisplay.textContent = '0';
-          return 0;
-        }
-        const total = milk * rate;
-        liveAmountDisplay.textContent = formatNumber(total);
-        return total;
-      }
-
-      function sanitizeEntriesList(rawList) {
-        if (!Array.isArray(rawList)) return [];
-        return rawList.slice(0, ROWS_PER_PAGE).map((item, idx) => ({
-          id: typeof item.id === 'string' ? item.id : `entry-${idx}-${Date.now()}`,
-          date: typeof item.date === 'string' ? item.date : '24/11/2026',
-          milk: Number(item.milk) || 0,
-          rate: Number(item.rate) || 0,
-          amount: Number(item.amount) || (Number(item.milk) || 0) * (Number(item.rate) || 0),
-          checked: item.checked === true
-        }));
-      }
-
-      function saveToStorage() {
-        try {
-          localStorage.setItem(PAGES_STORAGE_KEY, JSON.stringify(pages));
-          localStorage.setItem(CURRENT_PAGE_KEY, String(currentPage));
-        } catch (err) {
-          showStatus('اسٽوريج ۾ محفوظ ڪرڻ دوران مسئلو آيو.');
-        }
-      }
-
-      function loadFromStorage() {
-        pages = Array.from({ length: TOTAL_PAGES }, () => []);
-        try {
-          const rawPages = localStorage.getItem(PAGES_STORAGE_KEY);
-          if (rawPages) {
-            const parsed = JSON.parse(rawPages);
-            if (Array.isArray(parsed)) {
-              for (let p = 0; p < TOTAL_PAGES; p++) {
-                pages[p] = sanitizeEntriesList(parsed[p]);
-              }
-            }
-          } else {
-            // Migrate any single-page entries from v9 to Page 1
-            const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-            if (legacyRaw) {
-              pages[0] = sanitizeEntriesList(JSON.parse(legacyRaw));
-              saveToStorage();
-            }
-          }
-
-          const savedPage = parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10);
-          if (Number.isInteger(savedPage) && savedPage >= 0 && savedPage < TOTAL_PAGES) {
-            currentPage = savedPage;
-          }
-        } catch (err) {
-          pages = Array.from({ length: TOTAL_PAGES }, () => []);
-          currentPage = 0;
-          showStatus('محفوظ ڊيٽا پڙهڻ ۾ مسئلو آيو.');
-        }
-      }
-
-      function updatePageChrome() {
-        const pageNum = currentPage + 1;
-
-        if (totalMilkLabel) {
-          totalMilkLabel.textContent = `ڪل کير (صفحو ${pageNum})`;
-        }
-        if (totalAmountLabel) {
-          totalAmountLabel.textContent = 'ڪل رقم';
-        }
-        if (prevPageBtn) {
-          prevPageBtn.disabled = currentPage <= 0;
-        }
-        if (nextPageBtn) {
-          nextPageBtn.disabled = currentPage >= TOTAL_PAGES - 1;
-        }
-      }
-
-      function updateTotals() {
-        const entries = pages[currentPage] || [];
-        let sumMilk = 0;
-        let sumAmount = 0;
-
-        for (const item of entries) {
-          if (item.checked) {
-            sumMilk += Number(item.milk) || 0;
-            sumAmount += Number(item.amount) || 0;
-          }
-        }
-
-        totalMilkValue.textContent = formatNumber(sumMilk);
-        totalAmountValue.textContent = formatNumber(sumAmount);
-      }
-
-      function triggerRealPageTurn(targetPage, direction) {
-        if (targetPage < 0 || targetPage >= TOTAL_PAGES || targetPage === currentPage || isFlipping) {
-          return;
-        }
-        isFlipping = true;
-
-        // Play realistic 3D leaf turn while swapping to the target page
-        pageFlipLeaf.classList.remove('anim-next', 'anim-prev');
-        notebookSheet.classList.remove('reveal-flash');
-        void pageFlipLeaf.offsetWidth; // force reflow
-
-        pageFlipLeaf.classList.add(direction === 'next' ? 'anim-next' : 'anim-prev');
-
-        // Swap underlying sheet content slightly after curl starts so the revealed sheet is already the new page
-        setTimeout(() => {
-          currentPage = targetPage;
-          saveToStorage();
-          updatePageChrome();
-          renderRuledRows();
-          updateTotals();
-          notebookSheet.classList.add('reveal-flash');
-        }, 260);
-
-        setTimeout(() => {
-          pageFlipLeaf.classList.remove('anim-next', 'anim-prev');
-          notebookSheet.classList.remove('reveal-flash');
-          isFlipping = false;
-        }, 1070);
-      }
-
-      function goToNextPage(autoFlipped = false) {
-        if (currentPage >= TOTAL_PAGES - 1) {
-          showStatus('آخري صفحو (30 / 30) مڪمل ٿي چڪو آهي.');
-          return;
-        }
-        const nextIdx = currentPage + 1;
-        triggerRealPageTurn(nextIdx, 'next');
-        showStatus(
-          autoFlipped
-            ? `صفحو ${currentPage + 1} مڪمل ٿيو — پاڻمرادو صفحو ${nextIdx + 1} پلٽيو ويو`
-            : `صفحو ${currentPage + 1} تان صفحو ${nextIdx + 1} (${TOTAL_PAGES} مان) پلٽيو ويو`
-        );
-      }
-
-      function goToPrevPage() {
-        if (currentPage <= 0) return;
-        const prevIdx = currentPage - 1;
-        triggerRealPageTurn(prevIdx, 'prev');
-        showStatus(`صفحو ${currentPage + 1} تان صفحو ${prevIdx + 1} (${TOTAL_PAGES} مان) ڏانهن واپس ويا`);
-      }
-
-      function toggleRowCheck(rowIndex) {
-        const entries = pages[currentPage];
-        const entry = entries && entries[rowIndex];
-        if (!entry) return;
-        entry.checked = !entry.checked;
-        const addedRowIdx = pages[currentPage].length - 1;
-        saveToStorage();
-        renderRuledRows();
-        updateTotals();
-        if (addedRowIdx >= 0 && ruledRowsContainer.children[addedRowIdx]) {
-          ruledRowsContainer.children[addedRowIdx].classList.add('row-just-added');
-        }
-        showStatus(
-          entry.checked
-            ? `صفحو ${currentPage + 1}، سٽ ${rowIndex + 1} (${entry.date}) جي تصديق ٿي — رقم: ${formatNumber(entry.amount)}`
-            : `صفحو ${currentPage + 1}، سٽ ${rowIndex + 1} (${entry.date}) تان چيڪ هٽايو ويو`
-        );
-      }
-
-      function openPinModal(mode, rowIndex = null) {
-        pinModalMode = mode;
-        pendingRowIndex = rowIndex;
-        pinErrorText.textContent = '';
-        pinInput.value = '';
-        pinConfirmInput.value = '';
-
-        if (mode === 'setup') {
-          pinModalTitle.textContent = 'پئسا ڏيڻ واري جو نئون PIN ٺاهيو';
-          pinModalDesc.textContent = 'هي نئين ايپ آهي؛ پهرين پنهنجو نئون PIN سيٽ ڪريو ۽ ٻيهر لکو.';
-          pinInput.placeholder = 'نئون PIN (گهٽ ۾ گهٽ 4 انگ)';
-          pinConfirmInput.classList.remove('hidden');
-        } else if (mode === 'change') {
-          pinModalTitle.textContent = 'موجوده PIN لکو';
-          pinModalDesc.textContent = 'PIN تبديل ڪرڻ لاءِ اڳوڻو PIN داخل ڪريو.';
-          pinInput.placeholder = 'موجوده PIN';
-          pinConfirmInput.classList.add('hidden');
-        } else {
-          pinModalTitle.textContent = 'پئسا ڏيڻ واري جو PIN لکو';
-          pinModalDesc.textContent = 'تصديق لاءِ پنهنجو PIN داخل ڪريو.';
-          pinInput.placeholder = '• • • •';
-          pinConfirmInput.classList.add('hidden');
-        }
-
-        pinModal.classList.remove('hidden');
-        pinModal.classList.add('flex');
-        setTimeout(() => pinInput.focus(), 40);
-      }
-
-      function closePinModal() {
-        pinModal.classList.add('hidden');
-        pinModal.classList.remove('flex');
-        pendingRowIndex = null;
-        pinErrorText.textContent = '';
-        pinInput.value = '';
-        pinConfirmInput.value = '';
-      }
-
-      function handlePinSubmit(event) {
-        event.preventDefault();
-        const enteredPin = pinInput.value.trim();
-        const savedPin = getSavedPin();
-
-        if (!/^\d{4,8}$/.test(enteredPin)) {
-          pinErrorText.textContent = 'مھرباني ڪري 4 کان 8 انگن جو PIN لکو.';
-          return;
-        }
-
-        if (pinModalMode === 'setup') {
-          const confirmPin = pinConfirmInput.value.trim();
-          if (enteredPin !== confirmPin) {
-            pinErrorText.textContent = 'ٻئي PIN هڪجهڙا ناهن.';
-            return;
-          }
-          if (!setSavedPin(enteredPin)) {
-            pinErrorText.textContent = 'PIN محفوظ نه ٿي سگهيو.';
-            return;
-          }
-          const rowIdx = pendingRowIndex;
-          closePinModal();
-          if (rowIdx !== null) {
-            toggleRowCheck(rowIdx);
-          } else {
-            showStatus('نئون PIN محفوظ ٿي ويو.');
-          }
-          return;
-        }
-
-        if (pinModalMode === 'change') {
-          if (!savedPin || enteredPin === savedPin) {
-            pinModalMode = 'setup';
-            pinModalTitle.textContent = 'نئون PIN سيٽ ڪريو';
-            pinModalDesc.textContent = 'هاڻي پئسا ڏيڻ واري جو نئون PIN لکو ۽ ٻيهر پڪ ڪريو.';
-            pinInput.value = '';
-            pinConfirmInput.value = '';
-            pinConfirmInput.classList.remove('hidden');
-            pinErrorText.textContent = '';
-            pinInput.focus();
-          } else {
-            pinErrorText.textContent = 'غلط PIN! صرف پئسا ڏيڻ وارو صحيح PIN ڄاڻي ٿو.';
-          }
-          return;
-        }
-
-        if (enteredPin === savedPin) {
-          const rowIdx = pendingRowIndex;
-          closePinModal();
-          if (rowIdx !== null) {
-            toggleRowCheck(rowIdx);
-          }
-        } else {
-          pinErrorText.textContent = 'غلط PIN! چيڪ نه ٿو ٿي سگهي.';
-        }
-      }
-
-      function handleCheckClick(rowIndex) {
-        const entries = pages[currentPage] || [];
-        if (!entries[rowIndex]) return;
-        const savedPin = getSavedPin();
-        if (!savedPin) {
-          openPinModal('setup', rowIndex);
-        } else {
-          openPinModal('verify', rowIndex);
-        }
-      }
-
-      function renderRuledRows() {
-        const entries = pages[currentPage] || [];
-        ruledRowsContainer.innerHTML = '';
-
-        for (let i = 0; i < ROWS_PER_PAGE; i++) {
-          const entry = entries[i] || null;
-          const row = document.createElement('div');
-          row.className = `ledger-grid h-full min-h-0 ${i % 2 === 1 ? 'bg-[#fbf8f2]' : 'bg-[#fffdf9]'}`;
-
-          const dateCell = document.createElement('div');
-          dateCell.className = 'ledger-cell';
-          const dateSpan = document.createElement('span');
-          dateSpan.className = 'num-font text-[8.5px] sm:text-[9.5px] font-medium text-[#3a2f23] truncate';
-          dateSpan.textContent = entry ? entry.date : '—';
-          dateCell.appendChild(dateSpan);
-
-          const milkCell = document.createElement('div');
-          milkCell.className = 'ledger-cell';
-          const milkSpan = document.createElement('span');
-          milkSpan.className = 'num-font text-[9.5px] sm:text-[10.5px] font-medium text-[#1f1b16] truncate';
-          milkSpan.textContent = entry ? formatNumber(entry.milk) : '—';
-          milkCell.appendChild(milkSpan);
-
-          const rateCell = document.createElement('div');
-          rateCell.className = 'ledger-cell';
-          const rateSpan = document.createElement('span');
-          rateSpan.className = 'num-font text-[9.5px] sm:text-[10.5px] font-medium text-[#1f1b16] truncate';
-          rateSpan.textContent = entry ? formatNumber(entry.rate) : '—';
-          rateCell.appendChild(rateSpan);
-
-          const amountCell = document.createElement('div');
-          amountCell.className = 'ledger-cell';
-          const amountSpan = document.createElement('span');
-          amountSpan.className = 'num-font text-[9.5px] sm:text-[10.5px] font-bold text-[#15803d] truncate';
-          amountSpan.textContent = entry ? formatNumber(entry.amount) : '—';
-          amountCell.appendChild(amountSpan);
-
-          const checkCell = document.createElement('div');
-          checkCell.className = 'ledger-cell';
-          if (entry) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `check-btn ${entry.checked ? 'is-checked' : ''}`;
-            btn.setAttribute('aria-label', entry.checked ? 'چيڪ هٽايو (PIN ضروري)' : 'چيڪ ڪريو (PIN ضروري)');
-            btn.innerHTML =
-              '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-            btn.addEventListener('click', () => handleCheckClick(i));
-            checkCell.appendChild(btn);
-          } else {
-            const placeholderDash = document.createElement('span');
-            placeholderDash.className = 'text-[10px] text-[#cbbba0] select-none';
-            placeholderDash.textContent = '·';
-            checkCell.appendChild(placeholderDash);
-          }
-
-          row.appendChild(dateCell);
-          row.appendChild(milkCell);
-          row.appendChild(rateCell);
-          row.appendChild(amountCell);
-          row.appendChild(checkCell);
-          ruledRowsContainer.appendChild(row);
-        }
-      }
-
-      function handleAddEntry(event) {
-        event.preventDefault();
-
-        const milk = parseFloat(milkInput.value);
-        const rate = parseFloat(rateInput.value);
-
-        if (Number.isFinite(milk) && milk > 0 && (!Number.isFinite(rate) || rate <= 0) && document.activeElement === milkInput) {
-          rateInput.focus();
-          showStatus('هاڻي ريٽ لکو');
-          return;
-        }
-
-        if (!Number.isFinite(milk) || milk <= 0 || !Number.isFinite(rate) || rate <= 0) {
-          showStatus('مھرباني ڪري کير ۽ ريٽ جا صحيح انگ لکو.');
-          return;
-        }
-
-        // If current page already has 10 rows, flip to the next available page first
-        if (pages[currentPage].length >= ROWS_PER_PAGE) {
-          if (currentPage < TOTAL_PAGES - 1) {
-            goToNextPage(true);
-            showStatus(`هي صفحو ڀرجي ويو آهي؛ هاڻي صفحو ${currentPage + 2} تي داخلا ڪريو.`);
-          } else {
-            showStatus('سڀ 30 صفحا مڪمل ٿي ويا آهن.');
-          }
-          return;
-        }
-
-        const formattedDate = getFormattedDate();
-        const amount = milk * rate;
-
-        pages[currentPage].push({
-          id: `entry-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-          date: formattedDate,
-          milk,
-          rate,
-          amount,
-          checked: false
-        });
-
-        saveToStorage();
-        renderRuledRows();
-        updateTotals();
-
-        milkInput.value = '';
-        rateInput.value = '';
-        liveAmountDisplay.textContent = '0';
-
-        // When the 10th row on the current page is filled, automatically turn the page like a real copy!
-        if (pages[currentPage].length >= ROWS_PER_PAGE && currentPage < TOTAL_PAGES - 1) {
-          setTimeout(() => {
-            goToNextPage(true);
-            milkInput.focus();
-          }, 520);
-        } else {
-          milkInput.focus();
-          showStatus(`صفحو ${currentPage + 1}، سٽ ${pages[currentPage].length} (${formattedDate}) تي کير ${formatNumber(milk)} × ريٽ ${formatNumber(rate)} = ${formatNumber(amount)} شامل ڪئي وئي`);
-        }
-      }
-
-      function openClearModal() {
-        const pageNum = currentPage + 1;
-        if (clearModalTitle) {
-          clearModalTitle.textContent = `صفحو ${pageNum} صاف ڪرڻو آهي؟`;
-        }
-        if (clearModalDesc) {
-          clearModalDesc.textContent = `اهو عمل صرف صفحو ${pageNum} جون داخلائون صاف ڪندو؛ باقي صفحا محفوظ رهندا.`;
-        }
-        clearModal.classList.remove('hidden');
-        clearModal.classList.add('flex');
-      }
-
-      function closeClearModal() {
-        clearModal.classList.add('hidden');
-        clearModal.classList.remove('flex');
-      }
-
-      function confirmClear() {
-        pages[currentPage] = [];
-        saveToStorage();
-        milkInput.value = '';
-        rateInput.value = '';
-        liveAmountDisplay.textContent = '0';
-        renderRuledRows();
-        updateTotals();
-        closeClearModal();
-        showStatus(`صفحو ${currentPage + 1} جون سڀ داخلائون ۽ لائينون صاف ڪيون ويون؛ باقي صفحا محفوظ آهن.`);
-      }
-
-      // Touch swipe support on the notebook stage to flip pages like a physical copy
-      let touchStartX = 0;
-      let touchStartY = 0;
-
-      notebookStage.addEventListener(
-        'touchstart',
-        (e) => {
-          if (!e.touches || e.touches.length !== 1) return;
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-        },
-        { passive: true }
-      );
-
-      notebookStage.addEventListener(
-        'touchend',
-        (e) => {
-          if (!e.changedTouches || e.changedTouches.length !== 1) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-            // RTL physical copy: swipe left-to-right turns to next page; swipe right-to-left goes back
-            if (dx > 0) {
-              goToNextPage(false);
-            } else {
-              goToPrevPage();
-            }
-          }
-        },
-        { passive: true }
-      );
-
-      function registerInlineServiceWorker() {
-        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
-        }
-      }
-
-      if (prevPageBtn) prevPageBtn.addEventListener('click', goToPrevPage);
-      if (nextPageBtn) nextPageBtn.addEventListener('click', () => goToNextPage(false));
-
-      milkInput.addEventListener('input', computeLiveAmount);
-      rateInput.addEventListener('input', computeLiveAmount);
-      ledgerForm.addEventListener('submit', handleAddEntry);
-
-      changePinBtn.addEventListener('click', () => {
-        if (!getSavedPin()) {
-          openPinModal('setup', null);
-        } else {
-          openPinModal('change', null);
-        }
-      });
-      pinForm.addEventListener('submit', handlePinSubmit);
-      cancelPinBtn.addEventListener('click', closePinModal);
-      pinModal.addEventListener('click', (e) => {
-        if (e.target === pinModal) closePinModal();
-      });
-
-      openClearModalBtn.addEventListener('click', openClearModal);
-      cancelClearBtn.addEventListener('click', closeClearModal);
-      confirmClearBtn.addEventListener('click', confirmClear);
-      clearModal.addEventListener('click', (e) => {
-        if (e.target === clearModal) closeClearModal();
-      });
-
-      const SOUND_PREF_KEY = 'sindhi_dairy_page_sound_v1';
-      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
-      const soundIcon = document.getElementById('soundIcon');
-      const soundLabel = document.getElementById('soundLabel');
-      const milkSummaryCard = document.getElementById('milkSummaryCard');
-      const amountSummaryCard = document.getElementById('amountSummaryCard');
-
-      let soundEnabled = true;
-      let showAllPagesTotal = false;
-      let audioCtx = null;
-
-      function loadSoundPref() {
-        try {
-          const val = localStorage.getItem(SOUND_PREF_KEY);
-          soundEnabled = val === null ? true : val === '1';
-        } catch (_) {
-          soundEnabled = true;
-        }
-        updateSoundButtonUI();
-      }
-
-      function updateSoundButtonUI() {
-        if (!soundIcon || !soundLabel) return;
-        if (soundEnabled) {
-          soundIcon.textContent = '🔊';
-          soundLabel.textContent = 'آواز';
-          toggleSoundBtn.classList.remove('opacity-60');
-        } else {
-          soundIcon.textContent = '🔇';
-          soundLabel.textContent = 'بند';
-          toggleSoundBtn.classList.add('opacity-60');
-        }
-      }
-
-      function playPaperTurnSound() {
-        if (!soundEnabled) return;
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-
-          const duration = 0.34;
-          const sampleRate = audioCtx.sampleRate;
-          const length = Math.floor(sampleRate * duration);
-          const buffer = audioCtx.createBuffer(1, length, sampleRate);
-          const data = buffer.getChannelData(0);
-
-          // Soft filtered paper rustle envelope (gentle attack + natural brush decay)
-          for (let i = 0; i < length; i++) {
-            const t = i / length;
-            const env = Math.sin(Math.min(1, t * 2.4) * Math.PI) * Math.pow(1 - t, 1.45);
-            const white = Math.random() * 2 - 1;
-            data[i] = white * env * 0.28;
-          }
-
-          const noise = audioCtx.createBufferSource();
-          noise.buffer = buffer;
-
-          const bandpass = audioCtx.createBiquadFilter();
-          bandpass.type = 'bandpass';
-          bandpass.frequency.setValueAtTime(1450, audioCtx.currentTime);
-          bandpass.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + duration);
-          bandpass.Q.value = 1.1;
-
-          const gain = audioCtx.createGain();
-          gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-          noise.connect(bandpass);
-          bandpass.connect(gain);
-          gain.connect(audioCtx.destination);
-          noise.start();
-        } catch (_) {
-          // Ignore audio restrictions on unsupported browsers
-        }
-      }
-
-      // Hook realistic paper sound into page turns
-      const _origTriggerTurn = triggerRealPageTurn;
-      triggerRealPageTurn = function (targetPage, direction) {
-        if (targetPage >= 0 && targetPage < TOTAL_PAGES && targetPage !== currentPage && !isFlipping) {
-          playPaperTurnSound();
-        }
-        return _origTriggerTurn(targetPage, direction);
-      };
-
-      function jumpToPageNumber(rawVal) {
-        const cleaned = String(rawVal || '').replace(/[^0-9]/g, '');
-        if (!cleaned) return;
-        const pageNum = parseInt(cleaned, 10);
-        if (!Number.isInteger(pageNum)) return;
-        const clamped = Math.max(1, Math.min(TOTAL_PAGES, pageNum));
-        const targetIdx = clamped - 1;
-        if (targetIdx === currentPage) {
-          const activeEl = document.getElementById('activePageNumber');
-          if (activeEl) activeEl.value = String(clamped);
-          return;
-        }
-        const dir = targetIdx > currentPage ? 'next' : 'prev';
-        triggerRealPageTurn(targetIdx, dir);
-        showStatus(`سڌو صفحو ${clamped} (${TOTAL_PAGES} مان) کلي ويو`);
-      }
-
-      // Override updatePageChrome & updateTotals so right shows active page, left shows total pages,
-      // and bottom total labels stay clean without page numbers.
-      const _origUpdatePageChrome = updatePageChrome;
-      updatePageChrome = function () {
-        _origUpdatePageChrome();
-        const activeEl = document.getElementById('activePageNumber');
-        const totalEl = document.getElementById('totalPagesNumber');
-        if (activeEl && document.activeElement !== activeEl) {
-          activeEl.value = String(currentPage + 1);
-        }
-        if (totalEl) totalEl.textContent = String(TOTAL_PAGES);
-        if (showAllPagesTotal) {
-          if (totalMilkLabel) totalMilkLabel.textContent = 'ڪل کير (سڀ صفحا)';
-          if (totalAmountLabel) totalAmountLabel.textContent = 'ڪل رقم (سڀ صفحا)';
-        } else {
-          if (totalMilkLabel) totalMilkLabel.textContent = 'ڪل کير';
-          if (totalAmountLabel) totalAmountLabel.textContent = 'ڪل رقم';
-        }
-      };
-
-      const _origUpdateTotals = updateTotals;
-      updateTotals = function () {
-        if (!showAllPagesTotal) {
-          _origUpdateTotals();
-          updatePageChrome();
-          return;
-        }
-        let sumMilk = 0;
-        let sumAmount = 0;
-        for (let p = 0; p < TOTAL_PAGES; p++) {
-          for (const item of pages[p] || []) {
-            if (item.checked) {
-              sumMilk += Number(item.milk) || 0;
-              sumAmount += Number(item.amount) || 0;
-            }
-          }
-        }
-        totalMilkValue.textContent = formatNumber(sumMilk);
-        totalAmountValue.textContent = formatNumber(sumAmount);
-        updatePageChrome();
-      };
-
-      function toggleSummaryScope() {
-        showAllPagesTotal = !showAllPagesTotal;
-        updateTotals();
-        showStatus(
-          showAllPagesTotal
-            ? 'مجموعي حساب: سڀني 30 صفحن جو چيڪ ٿيل کير ۽ رقم جو مجموعو ڏيکارجي رهيو آهي'
-            : `مجموعي حساب: هاڻي صرف صفحو ${currentPage + 1} جو چيڪ ٿيل کير ۽ رقم جو مجموعو ڏيکارجي رهيو آهي`
-        );
-      }
-
-      if (toggleSoundBtn) {
-        toggleSoundBtn.addEventListener('click', () => {
-          soundEnabled = !soundEnabled;
-          try {
-            localStorage.setItem(SOUND_PREF_KEY, soundEnabled ? '1' : '0');
-          } catch (_) {}
-          updateSoundButtonUI();
-          if (soundEnabled) playPaperTurnSound();
-          showStatus(soundEnabled ? 'ورق پلٽڻ جي آواز آن ڪئي وئي آهي' : 'ورق پلٽڻ جي آواز بند ڪئي وئي آهي');
-        });
-      }
-
-      if (milkSummaryCard) milkSummaryCard.addEventListener('click', toggleSummaryScope);
-      if (amountSummaryCard) amountSummaryCard.addEventListener('click', toggleSummaryScope);
-
-      const pageJumpEl = document.getElementById('activePageNumber');
-      if (pageJumpEl) {
-        pageJumpEl.addEventListener('focus', () => {
-          setTimeout(() => {
-            try { pageJumpEl.select(); } catch (_) {}
-          }, 0);
-        });
-        pageJumpEl.addEventListener('input', () => {
-          const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
-          if (!digits) return;
-          const num = parseInt(digits, 10);
-          if (num >= 1 && num <= TOTAL_PAGES) {
-            // If user typed 2 digits or exact 1..30 (e.g., 1, 4, 12, 30), jump immediately
-            if (digits.length >= 2 || num > 3) {
-              jumpToPageNumber(num);
-            } else {
-              // For single digit 1, 2, 3: jump after brief pause so user can also type 10..30 if desired
-              clearTimeout(pageJumpEl._jumpTimer);
-              pageJumpEl._jumpTimer = setTimeout(() => {
-                const currentDigits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
-                if (currentDigits) jumpToPageNumber(currentDigits);
-              }, 320);
-            }
-          }
-        });
-        pageJumpEl.addEventListener('change', () => {
-          clearTimeout(pageJumpEl._jumpTimer);
-          const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
-          if (digits) {
-            jumpToPageNumber(digits);
-          } else {
-            pageJumpEl.value = String(currentPage + 1);
-          }
-        });
-        pageJumpEl.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            clearTimeout(pageJumpEl._jumpTimer);
-            const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
-            if (digits) jumpToPageNumber(digits);
-            pageJumpEl.blur();
-          }
-        });
-      }
-
-      loadSoundPref();
-      loadFromStorage();
-      renderUpdateNoticeIfActive();
-      updatePageChrome();
-      computeLiveAmount();
-      renderRuledRows();
-      updateTotals();
-      registerInlineServiceWorker();
-    })();
-  </script>
-  <!-- Single Row Edit / Delete Modal with PIN & Tamper Audit Protection -->
+  <!-- Single Row Edit / Delete Modal -->
   <div
     id="rowActionModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4"
@@ -1982,10 +1155,77 @@
 
   <script>
     (function () {
-      const AUDIT_LOG_KEY = 'sindhi_dairy_ledger_audit_log_v1';
-      const PIN_KEY = 'sindhi_dairy_payer_pin_default_v1';
-      const PAGES_KEY = 'sindhi_dairy_ledger_30pages_v1';
+      'use strict';
+
+      window.AL_HAFIZ_FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAo8vCPZ072QhZG-p_1pDqNErFpuKy9iZE",
+        authDomain: "al-hafiz-dairy.firebaseapp.com",
+        projectId: "al-hafiz-dairy",
+        storageBucket: "al-hafiz-dairy.firebasestorage.app",
+        messagingSenderId: "713707987360",
+        appId: "1:713707987360:web:820daaeb3e5fde66f8c4c5",
+        measurementId: "G-PV46DVMHG6"
+      };
+
+      const LEGACY_STORAGE_KEY = 'sindhi_dairy_ledger_entries_default_v1';
+      const PAGES_STORAGE_KEY = 'sindhi_dairy_ledger_30pages_v1';
       const CURRENT_PAGE_KEY = 'sindhi_dairy_ledger_current_page_v1';
+      const PIN_STORAGE_KEY = 'sindhi_dairy_payer_pin_default_v1';
+      const AUDIT_LOG_KEY = 'sindhi_dairy_ledger_audit_log_v1';
+      const SOUND_PREF_KEY = 'sindhi_dairy_page_sound_v1';
+      const LAST_RATE_KEY = 'sindhi_dairy_last_rate_v1';
+
+      const TOTAL_PAGES = 30;
+      const ROWS_PER_PAGE = 10;
+
+      const notebookStage = document.getElementById('notebookStage');
+      const notebookSheet = document.getElementById('notebookSheet');
+      const pageFlipLeaf = document.getElementById('pageFlipLeaf');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const pageJumpEl = document.getElementById('activePageNumber');
+      const totalPagesEl = document.getElementById('totalPagesNumber');
+
+      const ledgerForm = document.getElementById('ledgerForm');
+      const dayInput = document.getElementById('dayInput');
+      const monthInput = document.getElementById('monthInput');
+      const yearInput = document.getElementById('yearInput');
+      const milkInput = document.getElementById('milkInput');
+      const rateInput = document.getElementById('rateInput');
+      const liveAmountDisplay = document.getElementById('liveAmountDisplay');
+      const ruledRowsContainer = document.getElementById('ruledRowsContainer');
+      const totalMilkLabel = document.getElementById('totalMilkLabel');
+      const totalAmountLabel = document.getElementById('totalAmountLabel');
+      const totalMilkValue = document.getElementById('totalMilkValue');
+      const totalAmountValue = document.getElementById('totalAmountValue');
+      const statusMessage = document.getElementById('statusMessage');
+
+      const changePinBtn = document.getElementById('changePinBtn');
+      const pinModal = document.getElementById('pinModal');
+      const pinForm = document.getElementById('pinForm');
+      const pinModalTitle = document.getElementById('pinModalTitle');
+      const pinModalDesc = document.getElementById('pinModalDesc');
+      const pinInput = document.getElementById('pinInput');
+      const pinConfirmInput = document.getElementById('pinConfirmInput');
+      const pinErrorText = document.getElementById('pinErrorText');
+      const cancelPinBtn = document.getElementById('cancelPinBtn');
+
+      const openClearModalBtn = document.getElementById('openClearModalBtn');
+      const clearModal = document.getElementById('clearModal');
+      const clearForm = document.getElementById('clearForm');
+      const clearModalTitle = document.getElementById('clearModalTitle');
+      const clearModalDesc = document.getElementById('clearModalDesc');
+      const verifiedProtectionBox = document.getElementById('verifiedProtectionBox');
+      const verifiedCountNotice = document.getElementById('verifiedCountNotice');
+      const keepVerifiedCheckbox = document.getElementById('keepVerifiedCheckbox');
+      const clearPinInput = document.getElementById('clearPinInput');
+      const clearPinErrorText = document.getElementById('clearPinErrorText');
+      const cancelClearBtn = document.getElementById('cancelClearBtn');
+
+      const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const milkSummaryCard = document.getElementById('milkSummaryCard');
+      const amountSummaryCard = document.getElementById('amountSummaryCard');
 
       const openBackupBtn = document.getElementById('openBackupBtn');
       const backupModal = document.getElementById('backupModal');
@@ -2006,7 +1246,184 @@
       const deleteSingleRowBtn = document.getElementById('deleteSingleRowBtn');
       const saveSingleRowBtn = document.getElementById('saveSingleRowBtn');
 
+      let pages = Array.from({ length: TOTAL_PAGES }, () => []);
+      let currentPage = 0;
+      let pendingRowIndex = null;
+      let pendingActionAfterPinSetup = null;
+      let pinModalMode = 'setup';
+      let isFlipping = false;
+      let soundEnabled = true;
+      let showAllPagesTotal = false;
+      let audioCtx = null;
       let activeEditRowIdx = null;
+      let manualDateOverride = false;
+      let trackedTodayKey = '';
+
+      let statusHideTimer = null;
+      let statusClearTimer = null;
+      const UPDATE_RELEASED_AT = new Date('2026-12-07T00:00:00+05:00').getTime();
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      const UPDATE_BANNER_TEXT =
+        'Al Hafiz Dairy V0.01: روزاني پاڻمرادو تاريخ، آخري ريٽ ياد رکڻ، 30 صفحن جو کاتو، PIN تحفظ ۽ بئڪ اپ.';
+
+      function getDeviceTodayParts() {
+        const now = new Date();
+        return {
+          day: now.getDate(),
+          month: now.getMonth() + 1,
+          year: now.getFullYear(),
+          key: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+        };
+      }
+
+      function applyTodayDate(forceReset = false) {
+        const today = getDeviceTodayParts();
+        if (!forceReset && manualDateOverride && trackedTodayKey === today.key) {
+          return false;
+        }
+        const changed =
+          parseInt(dayInput.value, 10) !== today.day ||
+          parseInt(monthInput.value, 10) !== today.month ||
+          parseInt(yearInput.value, 10) !== today.year ||
+          trackedTodayKey !== today.key;
+
+        dayInput.value = String(today.day);
+        monthInput.value = String(today.month);
+        yearInput.value = String(today.year);
+        trackedTodayKey = today.key;
+        if (forceReset) {
+          manualDateOverride = false;
+        }
+        return changed;
+      }
+
+      function syncDailyDateIfNeeded(notifyIfRolledOver = false) {
+        const today = getDeviceTodayParts();
+        if (trackedTodayKey && trackedTodayKey !== today.key) {
+          manualDateOverride = false;
+          applyTodayDate(true);
+          if (notifyIfRolledOver) {
+            showStatus(`نئون ڏينهن شروع — تاريخ پاڻمرادو ${String(today.day).padStart(2, '0')}/${String(today.month).padStart(2, '0')}/${today.year} سيٽ ٿي وئي`);
+          }
+        } else if (!trackedTodayKey) {
+          applyTodayDate(true);
+        } else if (!manualDateOverride) {
+          applyTodayDate(false);
+        }
+      }
+
+      function restoreSavedRatePlaceholder() {
+        try {
+          const savedRate = localStorage.getItem(LAST_RATE_KEY);
+          if (savedRate && parseFloat(savedRate) > 0) {
+            rateInput.placeholder = savedRate;
+          }
+        } catch (_) {}
+      }
+
+      function saveLastUsedRate(rateVal) {
+        try {
+          if (Number.isFinite(rateVal) && rateVal > 0) {
+            localStorage.setItem(LAST_RATE_KEY, String(rateVal));
+            rateInput.placeholder = String(rateVal);
+          }
+        } catch (_) {}
+      }
+
+      function isUpdateNoticeActive() {
+        if (!UPDATE_RELEASED_AT || Number.isNaN(UPDATE_RELEASED_AT)) return false;
+        return Date.now() - UPDATE_RELEASED_AT <= SEVEN_DAYS_MS;
+      }
+
+      function setStatusContent(text, isScrollingUpdate) {
+        if (!statusMessage) return;
+        if (isScrollingUpdate && text) {
+          statusMessage.classList.remove('w-full', 'text-center');
+          statusMessage.classList.add('status-scroll-track');
+          statusMessage.setAttribute('dir', 'ltr');
+          statusMessage.innerHTML =
+            '<span class="px-4 inline-block">' + text + '</span>' +
+            '<span class="px-4 inline-block" aria-hidden="true">' + text + '</span>';
+        } else {
+          statusMessage.classList.remove('status-scroll-track');
+          statusMessage.classList.add('w-full', 'text-center');
+          statusMessage.setAttribute('dir', 'rtl');
+          statusMessage.textContent = text || '';
+        }
+      }
+
+      function renderUpdateNoticeIfActive() {
+        if (!statusMessage) return false;
+        if (isUpdateNoticeActive()) {
+          statusMessage.classList.remove('opacity-0', '-translate-y-1');
+          statusMessage.classList.add('opacity-100', 'translate-y-0');
+          setStatusContent(UPDATE_BANNER_TEXT, true);
+          return true;
+        }
+        setStatusContent('', false);
+        return false;
+      }
+
+      function showStatus(msg) {
+        if (!statusMessage) return;
+        if (statusHideTimer) {
+          clearTimeout(statusHideTimer);
+          statusHideTimer = null;
+        }
+        if (statusClearTimer) {
+          clearTimeout(statusClearTimer);
+          statusClearTimer = null;
+        }
+
+        statusMessage.classList.remove('opacity-0', '-translate-y-1');
+        statusMessage.classList.add('opacity-100', 'translate-y-0');
+
+        if (msg) {
+          setStatusContent(msg, false);
+          statusHideTimer = setTimeout(() => {
+            if (statusMessage) {
+              statusMessage.classList.remove('opacity-100', 'translate-y-0');
+              statusMessage.classList.add('opacity-0', '-translate-y-1');
+            }
+            statusClearTimer = setTimeout(() => {
+              if (statusMessage) {
+                renderUpdateNoticeIfActive();
+                statusMessage.classList.remove('opacity-0', '-translate-y-1');
+                statusMessage.classList.add('opacity-100', 'translate-y-0');
+              }
+              statusClearTimer = null;
+            }, 500);
+            statusHideTimer = null;
+          }, 9500);
+        } else {
+          renderUpdateNoticeIfActive();
+        }
+      }
+
+      function formatNumber(num) {
+        if (!Number.isFinite(num) || Math.abs(num) < 1e-9) return '0';
+        const rounded = Math.round((num + Number.EPSILON) * 100) / 100;
+        return rounded.toLocaleString('en-US', {
+          maximumFractionDigits: 2
+        });
+      }
+
+      function getSavedPin() {
+        try {
+          return localStorage.getItem(PIN_STORAGE_KEY) || '';
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function setSavedPin(newPin) {
+        try {
+          localStorage.setItem(PIN_STORAGE_KEY, newPin);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
 
       function appendAuditRecord(record) {
         try {
@@ -2031,21 +1448,416 @@
         }
       }
 
+      function getFormattedDate() {
+        syncDailyDateIfNeeded(false);
+        const today = getDeviceTodayParts();
+        const d = Math.min(31, Math.max(1, parseInt(dayInput.value, 10) || today.day));
+        const m = Math.min(12, Math.max(1, parseInt(monthInput.value, 10) || today.month));
+        const y = Math.min(2100, Math.max(2000, parseInt(yearInput.value, 10) || today.year));
+        return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${String(y).padStart(4, '0')}`;
+      }
+
+      function computeLiveAmount() {
+        const milk = parseFloat(milkInput.value);
+        const rate = parseFloat(rateInput.value);
+        if (!Number.isFinite(milk) || !Number.isFinite(rate) || milk <= 0 || rate <= 0) {
+          liveAmountDisplay.textContent = '0';
+          return 0;
+        }
+        const total = milk * rate;
+        liveAmountDisplay.textContent = formatNumber(total);
+        return total;
+      }
+
+      function sanitizeEntriesList(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        return rawList.slice(0, ROWS_PER_PAGE).map((item, idx) => {
+          const milk = Number(item && item.milk) || 0;
+          const rate = Number(item && item.rate) || 0;
+          const amount = Number.isFinite(Number(item && item.amount)) && Number(item.amount) > 0
+            ? Number(item.amount)
+            : milk * rate;
+          return {
+            id: item && typeof item.id === 'string' && item.id ? item.id : `entry-${idx}-${Date.now()}`,
+            date: item && typeof item.date === 'string' && item.date ? item.date : getFormattedDate(),
+            milk,
+            rate,
+            amount,
+            checked: Boolean(item && item.checked === true),
+            editedAt: item && typeof item.editedAt === 'string' ? item.editedAt : undefined
+          };
+        });
+      }
+
+      function saveToStorage() {
+        try {
+          localStorage.setItem(PAGES_STORAGE_KEY, JSON.stringify(pages));
+          localStorage.setItem(CURRENT_PAGE_KEY, String(currentPage));
+        } catch (err) {
+          showStatus('اسٽوريج ۾ محفوظ ڪرڻ دوران مسئلو آيو.');
+        }
+      }
+
+      function loadFromStorage() {
+        pages = Array.from({ length: TOTAL_PAGES }, () => []);
+        try {
+          const rawPages = localStorage.getItem(PAGES_STORAGE_KEY);
+          if (rawPages) {
+            const parsed = JSON.parse(rawPages);
+            if (Array.isArray(parsed)) {
+              for (let p = 0; p < TOTAL_PAGES; p++) {
+                pages[p] = sanitizeEntriesList(parsed[p]);
+              }
+            }
+          } else {
+            const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (legacyRaw) {
+              pages[0] = sanitizeEntriesList(JSON.parse(legacyRaw));
+              saveToStorage();
+            }
+          }
+
+          const savedPage = parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10);
+          if (Number.isInteger(savedPage) && savedPage >= 0 && savedPage < TOTAL_PAGES) {
+            currentPage = savedPage;
+          }
+        } catch (err) {
+          pages = Array.from({ length: TOTAL_PAGES }, () => []);
+          currentPage = 0;
+          showStatus('محفوظ ڊيٽا پڙهڻ ۾ مسئلو آيو.');
+        }
+      }
+
+      function updatePageChrome() {
+        if (pageJumpEl && document.activeElement !== pageJumpEl) {
+          pageJumpEl.value = String(currentPage + 1);
+        }
+        if (totalPagesEl) {
+          totalPagesEl.textContent = String(TOTAL_PAGES);
+        }
+        if (prevPageBtn) {
+          prevPageBtn.disabled = currentPage <= 0;
+        }
+        if (showAllPagesTotal) {
+          if (totalMilkLabel) totalMilkLabel.textContent = 'ڪل کير (سڀ صفحا)';
+          if (totalAmountLabel) totalAmountLabel.textContent = 'ڪل رقم (سڀ صفحا)';
+        } else {
+          if (totalMilkLabel) totalMilkLabel.textContent = 'ڪل کير';
+          if (totalAmountLabel) totalAmountLabel.textContent = 'ڪل رقم';
+        }
+      }
+
+      function updateTotals() {
+        let sumMilk = 0;
+        let sumAmount = 0;
+
+        if (showAllPagesTotal) {
+          for (let p = 0; p < TOTAL_PAGES; p++) {
+            for (const item of pages[p] || []) {
+              if (item.checked) {
+                sumMilk += Number(item.milk) || 0;
+                sumAmount += Number(item.amount) || 0;
+              }
+            }
+          }
+        } else {
+          for (const item of pages[currentPage] || []) {
+            if (item.checked) {
+              sumMilk += Number(item.milk) || 0;
+              sumAmount += Number(item.amount) || 0;
+            }
+          }
+        }
+
+        totalMilkValue.textContent = formatNumber(sumMilk);
+        totalAmountValue.textContent = formatNumber(sumAmount);
+        updatePageChrome();
+      }
+
+      function loadSoundPref() {
+        try {
+          const val = localStorage.getItem(SOUND_PREF_KEY);
+          soundEnabled = val === null ? true : val === '1';
+        } catch (_) {
+          soundEnabled = true;
+        }
+        updateSoundButtonUI();
+      }
+
+      function updateSoundButtonUI() {
+        if (!soundIcon || !soundLabel || !toggleSoundBtn) return;
+        if (soundEnabled) {
+          soundIcon.textContent = '🔊';
+          soundLabel.textContent = 'آواز';
+          toggleSoundBtn.classList.remove('opacity-60');
+        } else {
+          soundIcon.textContent = '🔇';
+          soundLabel.textContent = 'بند';
+          toggleSoundBtn.classList.add('opacity-60');
+        }
+      }
+
+      function playPaperTurnSound() {
+        if (!soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+
+          const duration = 0.34;
+          const sampleRate = audioCtx.sampleRate;
+          const length = Math.floor(sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, length, sampleRate);
+          const data = buffer.getChannelData(0);
+
+          for (let i = 0; i < length; i++) {
+            const t = i / length;
+            const env = Math.sin(Math.min(1, t * 2.4) * Math.PI) * Math.pow(1 - t, 1.45);
+            const white = Math.random() * 2 - 1;
+            data[i] = white * env * 0.28;
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const bandpass = audioCtx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.setValueAtTime(1450, audioCtx.currentTime);
+          bandpass.frequency.exponentialRampToValueAtTime(680, audioCtx.currentTime + duration);
+          bandpass.Q.value = 1.1;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.32, audioCtx.currentTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+          noise.connect(bandpass);
+          bandpass.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start();
+        } catch (_) {}
+      }
+
+      function triggerRealPageTurn(targetPage, direction) {
+        if (targetPage < 0 || targetPage >= TOTAL_PAGES || targetPage === currentPage || isFlipping) {
+          return false;
+        }
+        isFlipping = true;
+        playPaperTurnSound();
+
+        pageFlipLeaf.classList.remove('anim-next', 'anim-prev');
+        notebookSheet.classList.remove('reveal-flash');
+        void pageFlipLeaf.offsetWidth;
+
+        pageFlipLeaf.classList.add(direction === 'next' ? 'anim-next' : 'anim-prev');
+
+        setTimeout(() => {
+          currentPage = targetPage;
+          saveToStorage();
+          updatePageChrome();
+          renderRuledRows();
+          updateTotals();
+          notebookSheet.classList.add('reveal-flash');
+        }, 260);
+
+        setTimeout(() => {
+          pageFlipLeaf.classList.remove('anim-next', 'anim-prev');
+          notebookSheet.classList.remove('reveal-flash');
+          isFlipping = false;
+        }, 1070);
+
+        return true;
+      }
+
+      function goToNextPage(autoFlipped = false) {
+        if (currentPage >= TOTAL_PAGES - 1) {
+          showStatus('آخري صفحو (30 / 30) مڪمل ٿي چڪو آهي.');
+          return;
+        }
+        const fromPage = currentPage + 1;
+        const nextIdx = currentPage + 1;
+        const started = triggerRealPageTurn(nextIdx, 'next');
+        if (started) {
+          showStatus(
+            autoFlipped
+              ? `صفحو ${fromPage} مڪمل ٿيو — پاڻمرادو صفحو ${nextIdx + 1} پلٽيو ويو`
+              : `صفحو ${fromPage} تان صفحو ${nextIdx + 1} (${TOTAL_PAGES} مان) پلٽيو ويو`
+          );
+        }
+      }
+
+      function goToPrevPage() {
+        if (currentPage <= 0) return;
+        const fromPage = currentPage + 1;
+        const prevIdx = currentPage - 1;
+        const started = triggerRealPageTurn(prevIdx, 'prev');
+        if (started) {
+          showStatus(`صفحو ${fromPage} تان صفحو ${prevIdx + 1} (${TOTAL_PAGES} مان) ڏانهن واپس ويا`);
+        }
+      }
+
+      function jumpToPageNumber(rawVal) {
+        const cleaned = String(rawVal || '').replace(/[^0-9]/g, '');
+        if (!cleaned) return;
+        const pageNum = parseInt(cleaned, 10);
+        if (!Number.isInteger(pageNum)) return;
+        const clamped = Math.max(1, Math.min(TOTAL_PAGES, pageNum));
+        const targetIdx = clamped - 1;
+        if (targetIdx === currentPage) {
+          if (pageJumpEl) pageJumpEl.value = String(clamped);
+          return;
+        }
+        const dir = targetIdx > currentPage ? 'next' : 'prev';
+        const started = triggerRealPageTurn(targetIdx, dir);
+        if (started) {
+          showStatus(`سڌو صفحو ${clamped} (${TOTAL_PAGES} مان) کلي ويو`);
+        }
+      }
+
+      function toggleRowCheck(rowIndex) {
+        const entries = pages[currentPage];
+        const entry = entries && entries[rowIndex];
+        if (!entry) return;
+        entry.checked = !entry.checked;
+        saveToStorage();
+        renderRuledRows();
+        updateTotals();
+        if (ruledRowsContainer.children[rowIndex]) {
+          ruledRowsContainer.children[rowIndex].classList.add('row-just-added');
+        }
+        showStatus(
+          entry.checked
+            ? `صفحو ${currentPage + 1}، سٽ ${rowIndex + 1} (${entry.date}) جي تصديق ٿي — رقم: ${formatNumber(entry.amount)}`
+            : `صفحو ${currentPage + 1}، سٽ ${rowIndex + 1} (${entry.date}) تان چيڪ هٽايو ويو`
+        );
+      }
+
+      function openPinModal(mode, rowIndex = null, afterSetupAction = null) {
+        pinModalMode = mode;
+        pendingRowIndex = rowIndex;
+        pendingActionAfterPinSetup = afterSetupAction;
+        pinErrorText.textContent = '';
+        pinInput.value = '';
+        pinConfirmInput.value = '';
+
+        if (mode === 'setup') {
+          pinModalTitle.textContent = 'پئسا ڏيڻ واري جو نئون PIN ٺاهيو';
+          pinModalDesc.textContent = 'هي نئين ايپ آهي؛ پهرين پنهنجو نئون PIN سيٽ ڪريو ۽ ٻيهر لکو.';
+          pinInput.placeholder = 'نئون PIN (گهٽ ۾ گهٽ 4 انگ)';
+          pinConfirmInput.classList.remove('hidden');
+        } else if (mode === 'change') {
+          pinModalTitle.textContent = 'موجوده PIN لکو';
+          pinModalDesc.textContent = 'PIN تبديل ڪرڻ لاءِ اڳوڻو PIN داخل ڪريو.';
+          pinInput.placeholder = 'موجوده PIN';
+          pinConfirmInput.classList.add('hidden');
+        } else {
+          pinModalTitle.textContent = 'پئسا ڏيڻ واري جو PIN لکو';
+          pinModalDesc.textContent = 'تصديق لاءِ پنهنجو PIN داخل ڪريو.';
+          pinInput.placeholder = '• • • •';
+          pinConfirmInput.classList.add('hidden');
+        }
+
+        pinModal.classList.remove('hidden');
+        pinModal.classList.add('flex');
+        setTimeout(() => pinInput.focus(), 40);
+      }
+
+      function closePinModal() {
+        pinModal.classList.add('hidden');
+        pinModal.classList.remove('flex');
+        pendingRowIndex = null;
+        pendingActionAfterPinSetup = null;
+        pinErrorText.textContent = '';
+        pinInput.value = '';
+        pinConfirmInput.value = '';
+      }
+
+      function handlePinSubmit(event) {
+        event.preventDefault();
+        const enteredPin = pinInput.value.trim();
+        const savedPin = getSavedPin();
+
+        if (!/^\d{4,8}$/.test(enteredPin)) {
+          pinErrorText.textContent = 'مھرباني ڪري 4 کان 8 انگن جو PIN لکو.';
+          return;
+        }
+
+        if (pinModalMode === 'setup') {
+          const confirmPin = pinConfirmInput.value.trim();
+          if (enteredPin !== confirmPin) {
+            pinErrorText.textContent = 'ٻئي PIN هڪجهڙا ناهن.';
+            return;
+          }
+          if (!setSavedPin(enteredPin)) {
+            pinErrorText.textContent = 'PIN محفوظ نه ٿي سگهيو.';
+            return;
+          }
+          const rowIdx = pendingRowIndex;
+          const afterAction = pendingActionAfterPinSetup;
+          closePinModal();
+          if (rowIdx !== null) {
+            toggleRowCheck(rowIdx);
+          } else if (afterAction === 'clear') {
+            openClearModal();
+          } else {
+            showStatus('نئون PIN محفوظ ٿي ويو.');
+          }
+          return;
+        }
+
+        if (pinModalMode === 'change') {
+          if (!savedPin || enteredPin === savedPin) {
+            pinModalMode = 'setup';
+            pinModalTitle.textContent = 'نئون PIN سيٽ ڪريو';
+            pinModalDesc.textContent = 'هاڻي پئسا ڏيڻ واري جو نئون PIN لکو ۽ ٻيهر پڪ ڪريو.';
+            pinInput.value = '';
+            pinConfirmInput.value = '';
+            pinConfirmInput.classList.remove('hidden');
+            pinErrorText.textContent = '';
+            pinInput.focus();
+          } else {
+            pinErrorText.textContent = 'غلط PIN! صرف پئسا ڏيڻ وارو صحيح PIN ڄاڻي ٿو.';
+          }
+          return;
+        }
+
+        if (enteredPin === savedPin) {
+          const rowIdx = pendingRowIndex;
+          closePinModal();
+          if (rowIdx !== null) {
+            toggleRowCheck(rowIdx);
+          }
+        } else {
+          pinErrorText.textContent = 'غلط PIN! چيڪ نه ٿو ٿي سگهي.';
+        }
+      }
+
+      function handleCheckClick(rowIndex) {
+        const entries = pages[currentPage] || [];
+        if (!entries[rowIndex]) return;
+        const savedPin = getSavedPin();
+        if (!savedPin) {
+          openPinModal('setup', rowIndex, null);
+        } else {
+          openPinModal('verify', rowIndex, null);
+        }
+      }
+
       function openRowAction(rowIdx) {
-        const pageIdx = Math.max(0, Math.min(29, parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0));
-        const allPages = JSON.parse(localStorage.getItem(PAGES_KEY) || '[]');
-        const pageEntries = Array.isArray(allPages[pageIdx]) ? allPages[pageIdx] : [];
+        const pageEntries = pages[currentPage] || [];
         const entry = pageEntries[rowIdx];
         if (!entry) return;
 
         rowActionError.textContent = '';
         editActionPinInput.value = '';
 
-        // If entry is already verified/checked, lock editing/deletion so nobody can quietly alter confirmed milk/amount
         if (entry.checked === true) {
           activeEditRowIdx = null;
           rowActionTitle.textContent = 'تصديق ٿيل داخلا محفوظ (لاک) آهي';
-          rowActionSummary.textContent = `صفحو ${pageIdx + 1}، تاريخ: ${entry.date} — کير: ${entry.milk}، رقم: ${entry.amount}`;
+          rowActionSummary.textContent = `صفحو ${currentPage + 1}، تاريخ: ${entry.date} — کير: ${formatNumber(entry.milk)}، رقم: ${formatNumber(entry.amount)}`;
           rowAuditNote.textContent =
             'هي داخلا تصديق ٿيل آهي؛ ڪنهن به لڪيل تبديلي کان بچائڻ لاءِ سڌو ايڊٽ بند آهي. تبديلي کان اڳ پهرين PIN سان چيڪ هٽايو.';
           rowAuditNote.classList.remove('hidden');
@@ -2069,12 +1881,12 @@
         editMilkInput.value = String(entry.milk || 0);
         editRateInput.value = String(entry.rate || 0);
         rowActionTitle.textContent = 'داخلا تبديل يا ختم ڪريو';
-        rowActionSummary.textContent = `صفحو ${pageIdx + 1} — تاريخ: ${entry.date} (رقم: ${entry.amount})`;
+        rowActionSummary.textContent = `صفحو ${currentPage + 1} — تاريخ: ${entry.date} (رقم: ${formatNumber(entry.amount)})`;
 
         const trail = getEntryAuditTrail(entry.id).filter((r) => r.type === 'edit');
         if (trail.length > 0) {
           const lastEdit = trail[0];
-          rowAuditNote.textContent = `اڳوڻي تبديلي رڪارڊ: کير ${lastEdit.oldMilk} → ${lastEdit.newMilk}، رقم ${lastEdit.oldAmount} → ${lastEdit.newAmount}`;
+          rowAuditNote.textContent = `اڳوڻي تبديلي رڪارڊ: کير ${formatNumber(lastEdit.oldMilk)} → ${formatNumber(lastEdit.newMilk)}، رقم ${formatNumber(lastEdit.oldAmount)} → ${formatNumber(lastEdit.newAmount)}`;
           rowAuditNote.classList.remove('hidden');
         } else {
           rowAuditNote.classList.add('hidden');
@@ -2095,26 +1907,16 @@
 
       function mutateCurrentRow(mode) {
         if (activeEditRowIdx === null) return;
-        const savedPin = localStorage.getItem(PIN_KEY) || '';
+        const savedPin = getSavedPin();
         const enteredPin = (editActionPinInput.value || '').trim();
         if (savedPin && enteredPin !== savedPin) {
           rowActionError.textContent = 'تبديلي يا ختم ڪرڻ لاءِ صحيح PIN ضروري آهي!';
           return;
         }
 
-        const pageIdx = Math.max(0, Math.min(29, parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0));
-        const allPages = Array.from({ length: 30 }, (_, i) => {
-          try {
-            const raw = JSON.parse(localStorage.getItem(PAGES_KEY) || '[]');
-            return Array.isArray(raw[i]) ? raw[i] : [];
-          } catch (_) {
-            return [];
-          }
-        });
-
-        const list = allPages[pageIdx];
-        if (!list || !list[activeEditRowIdx]) return;
+        const list = pages[currentPage] || [];
         const target = list[activeEditRowIdx];
+        if (!target) return;
         if (target.checked === true) {
           rowActionError.textContent = 'تصديق ٿيل داخلا تبديل نٿي ٿي سگهي.';
           return;
@@ -2124,13 +1926,18 @@
           appendAuditRecord({
             type: 'delete',
             entryId: target.id || '',
-            page: pageIdx + 1,
+            page: currentPage + 1,
             date: target.date,
             oldMilk: target.milk,
             oldRate: target.rate,
             oldAmount: target.amount
           });
           list.splice(activeEditRowIdx, 1);
+          saveToStorage();
+          renderRuledRows();
+          updateTotals();
+          closeRowAction();
+          showStatus(`صفحو ${currentPage + 1} تان داخلا ختم ڪئي وئي.`);
         } else if (mode === 'save') {
           const m = parseFloat(editMilkInput.value);
           const r = parseFloat(editRateInput.value);
@@ -2142,7 +1949,7 @@
           appendAuditRecord({
             type: 'edit',
             entryId: target.id || '',
-            page: pageIdx + 1,
+            page: currentPage + 1,
             date: target.date,
             oldMilk: target.milk,
             newMilk: m,
@@ -2155,28 +1962,408 @@
           target.rate = r;
           target.amount = nextAmount;
           target.editedAt = new Date().toISOString();
+          saveLastUsedRate(r);
+          saveToStorage();
+          renderRuledRows();
+          updateTotals();
+          closeRowAction();
+          showStatus(`صفحو ${currentPage + 1} تي داخلا تبديل ڪئي وئي — نئين رقم: ${formatNumber(nextAmount)}`);
         }
-
-        allPages[pageIdx] = list;
-        localStorage.setItem(PAGES_KEY, JSON.stringify(allPages));
-        closeRowAction();
-        window.location.reload();
       }
 
-      document.getElementById('ruledRowsContainer').addEventListener('click', (e) => {
-        if (e.target.closest('button.check-btn')) return;
-        const rowEl = e.target.closest('.ledger-grid');
-        if (!rowEl) return;
-        const rows = Array.from(document.getElementById('ruledRowsContainer').children);
-        const idx = rows.indexOf(rowEl);
-        if (idx >= 0) {
-          const pageIdx = Math.max(0, Math.min(29, parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0));
-          const allPages = JSON.parse(localStorage.getItem(PAGES_KEY) || '[]');
-          if (Array.isArray(allPages[pageIdx]) && allPages[pageIdx][idx]) {
-            openRowAction(idx);
+      function renderRuledRows() {
+        const entries = pages[currentPage] || [];
+        ruledRowsContainer.innerHTML = '';
+
+        for (let i = 0; i < ROWS_PER_PAGE; i++) {
+          const entry = entries[i] || null;
+          const row = document.createElement('div');
+          row.className = `ledger-grid h-full min-h-0 ${i % 2 === 1 ? 'bg-[#fbf8f2]' : 'bg-[#fffdf9]'}`;
+
+          const dateCell = document.createElement('div');
+          dateCell.className = 'ledger-cell';
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'row-date-text num-font font-medium text-[#3a2f23] truncate';
+          dateSpan.textContent = entry ? entry.date : '—';
+          dateCell.appendChild(dateSpan);
+
+          const milkCell = document.createElement('div');
+          milkCell.className = 'ledger-cell';
+          const milkSpan = document.createElement('span');
+          milkSpan.className = 'row-num-text num-font font-medium text-[#1f1b16] truncate';
+          milkSpan.textContent = entry ? formatNumber(entry.milk) : '—';
+          milkCell.appendChild(milkSpan);
+
+          const rateCell = document.createElement('div');
+          rateCell.className = 'ledger-cell';
+          const rateSpan = document.createElement('span');
+          rateSpan.className = 'row-num-text num-font font-medium text-[#1f1b16] truncate';
+          rateSpan.textContent = entry ? formatNumber(entry.rate) : '—';
+          rateCell.appendChild(rateSpan);
+
+          const amountCell = document.createElement('div');
+          amountCell.className = 'ledger-cell';
+          const amountSpan = document.createElement('span');
+          amountSpan.className = 'row-num-text num-font font-bold text-[#15803d] truncate';
+          amountSpan.textContent = entry ? formatNumber(entry.amount) : '—';
+          amountCell.appendChild(amountSpan);
+
+          const checkCell = document.createElement('div');
+          checkCell.className = 'ledger-cell';
+          if (entry) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `check-btn ${entry.checked ? 'is-checked' : ''}`;
+            btn.setAttribute('aria-label', entry.checked ? 'چيڪ هٽايو (PIN ضروري)' : 'چيڪ ڪريو (PIN ضروري)');
+            btn.innerHTML =
+              '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              handleCheckClick(i);
+            });
+            checkCell.appendChild(btn);
+          } else {
+            const placeholderDash = document.createElement('span');
+            placeholderDash.className = 'row-num-text text-[#cbbba0] select-none';
+            placeholderDash.textContent = '·';
+            checkCell.appendChild(placeholderDash);
+          }
+
+          if (entry) {
+            row.style.cursor = 'pointer';
+            row.addEventListener('click', () => openRowAction(i));
+          }
+
+          row.appendChild(dateCell);
+          row.appendChild(milkCell);
+          row.appendChild(rateCell);
+          row.appendChild(amountCell);
+          row.appendChild(checkCell);
+          ruledRowsContainer.appendChild(row);
+        }
+      }
+
+      function handleAddEntry(event) {
+        event.preventDefault();
+
+        const milk = parseFloat(milkInput.value);
+        const rate = parseFloat(rateInput.value);
+
+        if (Number.isFinite(milk) && milk > 0 && (!Number.isFinite(rate) || rate <= 0) && document.activeElement === milkInput) {
+          rateInput.focus();
+          showStatus('هاڻي ريٽ لکو');
+          return;
+        }
+
+        if (!Number.isFinite(milk) || milk <= 0 || !Number.isFinite(rate) || rate <= 0) {
+          showStatus('مھرباني ڪري کير ۽ ريٽ جا صحيح انگ لکو.');
+          return;
+        }
+
+        if (pages[currentPage].length >= ROWS_PER_PAGE) {
+          if (currentPage < TOTAL_PAGES - 1) {
+            const upcomingPage = currentPage + 2;
+            goToNextPage(true);
+            showStatus(`هي صفحو ڀرجي ويو آهي؛ هاڻي صفحو ${upcomingPage} تي داخلا ڪريو.`);
+          } else {
+            showStatus('سڀ 30 صفحا مڪمل ٿي ويا آهن.');
+          }
+          return;
+        }
+
+        const formattedDate = getFormattedDate();
+        const amount = milk * rate;
+        const activePageAtAdd = currentPage + 1;
+
+        pages[currentPage].push({
+          id: `entry-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          date: formattedDate,
+          milk,
+          rate,
+          amount,
+          checked: false
+        });
+
+        saveLastUsedRate(rate);
+        const addedRowIdx = pages[currentPage].length - 1;
+        saveToStorage();
+        renderRuledRows();
+        updateTotals();
+
+        if (ruledRowsContainer.children[addedRowIdx]) {
+          ruledRowsContainer.children[addedRowIdx].classList.add('row-just-added');
+        }
+
+        milkInput.value = '';
+        rateInput.value = '';
+        liveAmountDisplay.textContent = '0';
+
+        if (pages[currentPage].length >= ROWS_PER_PAGE && currentPage < TOTAL_PAGES - 1) {
+          setTimeout(() => {
+            goToNextPage(true);
+            milkInput.focus();
+          }, 520);
+        } else {
+          milkInput.focus();
+          showStatus(`صفحو ${activePageAtAdd}، سٽ ${addedRowIdx + 1} (${formattedDate}) تي کير ${formatNumber(milk)} × ريٽ ${formatNumber(rate)} = ${formatNumber(amount)} شامل ڪئي وئي`);
+        }
+      }
+
+      function openClearModal() {
+        const savedPin = getSavedPin();
+        if (!savedPin) {
+          openPinModal('setup', null, 'clear');
+          return;
+        }
+
+        const pageNum = currentPage + 1;
+        const currentEntries = pages[currentPage] || [];
+        const verifiedCount = currentEntries.filter((item) => item && item.checked === true).length;
+
+        clearPinInput.value = '';
+        clearPinErrorText.textContent = '';
+
+        if (clearModalTitle) {
+          clearModalTitle.textContent = `صفحو ${pageNum} صاف ڪرڻو آهي؟`;
+        }
+
+        if (verifiedCount > 0) {
+          verifiedProtectionBox.classList.remove('hidden');
+          keepVerifiedCheckbox.checked = true;
+          verifiedCountNotice.textContent = `احتياط: هن صفحي تي ${verifiedCount} تصديق ٿيل (چيڪ ٿيل) داخلائون موجود آهن.`;
+          if (clearModalDesc) {
+            clearModalDesc.textContent = `تصديق ٿيل داخلائون محفوظ رکڻ لاءِ هيٺين آپشن کي آن رهڻ ڏيو ۽ PIN لکو.`;
+          }
+        } else {
+          verifiedProtectionBox.classList.add('hidden');
+          keepVerifiedCheckbox.checked = true;
+          verifiedCountNotice.textContent = '';
+          if (clearModalDesc) {
+            clearModalDesc.textContent = `صفحو ${pageNum} جون داخلائون صاف ڪرڻ لاءِ PIN لکو؛ باقي صفحا محفوظ رهندا.`;
           }
         }
+
+        clearModal.classList.remove('hidden');
+        clearModal.classList.add('flex');
+        setTimeout(() => clearPinInput.focus(), 40);
+      }
+
+      function closeClearModal() {
+        clearModal.classList.add('hidden');
+        clearModal.classList.remove('flex');
+        clearPinInput.value = '';
+        clearPinErrorText.textContent = '';
+        verifiedProtectionBox.classList.add('hidden');
+        keepVerifiedCheckbox.checked = true;
+      }
+
+      function confirmClear(event) {
+        if (event) event.preventDefault();
+        const savedPin = getSavedPin();
+        const enteredPin = (clearPinInput.value || '').trim();
+
+        if (!savedPin) {
+          closeClearModal();
+          openPinModal('setup', null, 'clear');
+          return;
+        }
+
+        if (!enteredPin || enteredPin !== savedPin) {
+          clearPinErrorText.textContent = 'غلط PIN! صفحو صاف نٿو ٿي سگهي.';
+          clearPinInput.focus();
+          return;
+        }
+
+        const pageNum = currentPage + 1;
+        const existingEntries = pages[currentPage] || [];
+        const hasVerified = existingEntries.some((item) => item && item.checked === true);
+        const protectVerified = hasVerified && Boolean(keepVerifiedCheckbox.checked);
+
+        const removedEntries = protectVerified
+          ? existingEntries.filter((item) => !(item && item.checked === true))
+          : existingEntries.slice();
+        const remainingEntries = protectVerified
+          ? existingEntries.filter((item) => item && item.checked === true)
+          : [];
+
+        if (removedEntries.length > 0) {
+          appendAuditRecord({
+            type: protectVerified ? 'clear_unverified_only' : 'clear_page',
+            page: pageNum,
+            clearedRowsCount: removedEntries.length,
+            keptVerifiedCount: remainingEntries.length
+          });
+        }
+
+        pages[currentPage] = remainingEntries;
+        saveToStorage();
+        milkInput.value = '';
+        rateInput.value = '';
+        liveAmountDisplay.textContent = '0';
+        renderRuledRows();
+        updateTotals();
+        closeClearModal();
+
+        if (removedEntries.length === 0 && protectVerified) {
+          showStatus(`صفحو ${pageNum} تي رڳو تصديق ٿيل داخلائون هيون، جيڪي محفوظ رکيون ويون آهن.`);
+        } else if (protectVerified) {
+          showStatus(`PIN تصديق ٿي وئي — صفحو ${pageNum} تان ${removedEntries.length} اڻ تصديق ٿيل داخلائون صاف ڪيون ويون؛ تصديق ٿيل محفوظ آهن.`);
+        } else {
+          showStatus(`PIN تصديق ٿي وئي — صفحو ${pageNum} جون سڀ داخلائون صاف ڪيون ويون.`);
+        }
+      }
+
+      function toggleSummaryScope() {
+        showAllPagesTotal = !showAllPagesTotal;
+        updateTotals();
+        showStatus(
+          showAllPagesTotal
+            ? 'مجموعي حساب: سڀني 30 صفحن جو چيڪ ٿيل کير ۽ رقم جو مجموعو ڏيکارجي رهيو آهي'
+            : `مجموعي حساب: هاڻي صرف صفحو ${currentPage + 1} جو چيڪ ٿيل کير ۽ رقم جو مجموعو ڏيکارجي رهيو آهي`
+        );
+      }
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      notebookStage.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      notebookStage.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx > 0) {
+              goToNextPage(false);
+            } else {
+              goToPrevPage();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      function registerInlineServiceWorker() {
+        if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        }
+      }
+
+      [dayInput, monthInput, yearInput].forEach((inp) => {
+        if (!inp) return;
+        inp.addEventListener('change', () => {
+          manualDateOverride = true;
+        });
+        inp.addEventListener('dblclick', () => {
+          applyTodayDate(true);
+          const dStr = `${String(dayInput.value).padStart(2, '0')}/${String(monthInput.value).padStart(2, '0')}/${yearInput.value}`;
+          showStatus(`اڄوڪي تاريخ (${dStr}) سيٽ ڪئي وئي`);
+        });
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncDailyDateIfNeeded(true);
+        }
+      });
+      window.addEventListener('focus', () => {
+        syncDailyDateIfNeeded(true);
+      });
+      setInterval(() => {
+        syncDailyDateIfNeeded(true);
+      }, 60 * 1000);
+
+      if (prevPageBtn) prevPageBtn.addEventListener('click', goToPrevPage);
+      milkInput.addEventListener('input', computeLiveAmount);
+      rateInput.addEventListener('input', computeLiveAmount);
+      ledgerForm.addEventListener('submit', handleAddEntry);
+
+      changePinBtn.addEventListener('click', () => {
+        if (!getSavedPin()) {
+          openPinModal('setup', null, null);
+        } else {
+          openPinModal('change', null, null);
+        }
+      });
+      pinForm.addEventListener('submit', handlePinSubmit);
+      cancelPinBtn.addEventListener('click', closePinModal);
+      pinModal.addEventListener('click', (e) => {
+        if (e.target === pinModal) closePinModal();
+      });
+
+      openClearModalBtn.addEventListener('click', openClearModal);
+      cancelClearBtn.addEventListener('click', closeClearModal);
+      clearForm.addEventListener('submit', confirmClear);
+      clearModal.addEventListener('click', (e) => {
+        if (e.target === clearModal) closeClearModal();
+      });
+
+      if (toggleSoundBtn) {
+        toggleSoundBtn.addEventListener('click', () => {
+          soundEnabled = !soundEnabled;
+          try {
+            localStorage.setItem(SOUND_PREF_KEY, soundEnabled ? '1' : '0');
+          } catch (_) {}
+          updateSoundButtonUI();
+          if (soundEnabled) playPaperTurnSound();
+          showStatus(soundEnabled ? 'ورق پلٽڻ جي آواز آن ڪئي وئي آهي' : 'ورق پلٽڻ جي آواز بند ڪئي وئي آهي');
+        });
+      }
+
+      if (milkSummaryCard) milkSummaryCard.addEventListener('click', toggleSummaryScope);
+      if (amountSummaryCard) amountSummaryCard.addEventListener('click', toggleSummaryScope);
+
+      if (pageJumpEl) {
+        pageJumpEl.addEventListener('focus', () => {
+          setTimeout(() => {
+            try { pageJumpEl.select(); } catch (_) {}
+          }, 0);
+        });
+        pageJumpEl.addEventListener('input', () => {
+          const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+          if (!digits) return;
+          const num = parseInt(digits, 10);
+          if (num >= 1 && num <= TOTAL_PAGES) {
+            if (digits.length >= 2 || num > 3) {
+              jumpToPageNumber(num);
+            } else {
+              clearTimeout(pageJumpEl._jumpTimer);
+              pageJumpEl._jumpTimer = setTimeout(() => {
+                const currentDigits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+                if (currentDigits) jumpToPageNumber(currentDigits);
+              }, 320);
+            }
+          }
+        });
+        pageJumpEl.addEventListener('change', () => {
+          clearTimeout(pageJumpEl._jumpTimer);
+          const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+          if (digits) {
+            jumpToPageNumber(digits);
+          } else {
+            pageJumpEl.value = String(currentPage + 1);
+          }
+        });
+        pageJumpEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            clearTimeout(pageJumpEl._jumpTimer);
+            const digits = String(pageJumpEl.value || '').replace(/[^0-9]/g, '');
+            if (digits) jumpToPageNumber(digits);
+            pageJumpEl.blur();
+          }
+        });
+      }
 
       if (cancelRowActionBtn) cancelRowActionBtn.addEventListener('click', closeRowAction);
       if (deleteSingleRowBtn) deleteSingleRowBtn.addEventListener('click', () => mutateCurrentRow('delete'));
@@ -2210,19 +2397,23 @@
 
       if (downloadBackupBtn) {
         downloadBackupBtn.addEventListener('click', () => {
+          let auditData = [];
+          try {
+            auditData = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]');
+          } catch (_) {}
           const payload = {
-            app: 'کير کاتو',
-            version: 15,
+            app: 'Al Hafiz Dairy',
+            version: 'V0.01',
             exportedAt: new Date().toISOString(),
-            pages: JSON.parse(localStorage.getItem(PAGES_KEY) || '[]'),
-            auditLog: JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || '[]'),
-            currentPage: parseInt(localStorage.getItem(CURRENT_PAGE_KEY) || '0', 10) || 0
+            pages,
+            auditLog: Array.isArray(auditData) ? auditData : [],
+            currentPage
           };
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `kheer-khato-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.download = `al-hafiz-dairy-v0.01-backup-${new Date().toISOString().slice(0, 10)}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -2243,23 +2434,42 @@
                 backupStatusText.textContent = 'غلط بئڪ اپ فائل.';
                 return;
               }
-              const normalized = Array.from({ length: 30 }, (_, i) =>
-                Array.isArray(parsed.pages[i]) ? parsed.pages[i].slice(0, 10) : []
-              );
-              localStorage.setItem(PAGES_KEY, JSON.stringify(normalized));
+              pages = Array.from({ length: TOTAL_PAGES }, (_, i) => sanitizeEntriesList(parsed.pages[i]));
+              currentPage = 0;
               if (Array.isArray(parsed.auditLog)) {
-                localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(parsed.auditLog.slice(0, 300)));
+                try {
+                  localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(parsed.auditLog.slice(0, 300)));
+                } catch (_) {}
               }
-              localStorage.setItem(CURRENT_PAGE_KEY, '0');
-              backupStatusText.textContent = 'بئڪ اپ بحال ٿي ويو! لوڊ ٿي رهيو آهي...';
-              setTimeout(() => window.location.reload(), 350);
+              saveToStorage();
+              renderRuledRows();
+              updateTotals();
+              backupStatusText.textContent = 'بئڪ اپ بحال ٿي ويو!';
+              setTimeout(() => {
+                backupModal.classList.add('hidden');
+                backupModal.classList.remove('flex');
+                showStatus('بئڪ اپ ڪاميابي سان بحال ٿي ويو آهي.');
+              }, 350);
             } catch (_) {
               backupStatusText.textContent = 'فائل پڙهڻ ۾ مسئلو آيو.';
+            } finally {
+              restoreBackupInput.value = '';
             }
           };
           reader.readAsText(file);
         });
       }
+
+      applyTodayDate(true);
+      restoreSavedRatePlaceholder();
+      loadSoundPref();
+      loadFromStorage();
+      renderUpdateNoticeIfActive();
+      updatePageChrome();
+      computeLiveAmount();
+      renderRuledRows();
+      updateTotals();
+      registerInlineServiceWorker();
     })();
   </script>
 </body>

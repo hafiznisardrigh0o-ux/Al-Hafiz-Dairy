@@ -1,24 +1,23 @@
 {
-  "name": "کير کاتو — سنڌي ڊيري کاتو",
-  "short_name": "کير کاتو",
-  "description": "30-page Sindhi Dairy Ledger PWA (کير کاتو) with 3D page flip, PIN verification, audit log, backup/restore, and offline support.",
-  "start_url": "./",
+  "name": "Al Hafiz Dairy — کير کاتو",
+  "short_name": "Al Hafiz Dairy",
+  "description": "30 صفحن وارو سنڌي ڊيري کاتو رجسٽر، روزاني پاڻمرادو تاريخ، PIN تحفظ، ۽ بئڪ اپ سان.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#1b4332",
+  "background_color": "#f7f3eb",
   "theme_color": "#1b4332",
-  "lang": "sd",
   "dir": "rtl",
+  "lang": "sd",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
